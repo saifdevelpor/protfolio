@@ -222,9 +222,9 @@
       tech: "HTML, CSS, JavaScript, Local Storage",
       live: "https://grand-madeleine-6471de.netlify.app/",
     },
-    protfolio: {
-      title: "Protfolio Website",
-      image: "protfolio.png",
+    Portfolio: {
+      title: "Portfolio Website",
+      image: "Portfolio.png",
       description:
         "A personal portfolio website showcasing skills, experience, projects, and professional journey in a clean and responsive layout.",
       tech: "HTML, CSS, JavaScript, Local Storage",
