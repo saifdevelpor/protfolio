@@ -234,13 +234,13 @@
       title: "React Project",
       image: "coading.png",
       description:
-        "  Coding with Saiif is a web development learning website where students can learn HTML, CSS, JavaScript, Bootstrap, PHP, and Laravel with practical guidance.",
+        "  Coding with Saif is a web development learning website where students can learn HTML, CSS, JavaScript, Bootstrap, PHP, and Laravel with practical guidance.",
       tech: "HTML, CSS, JavaScript, Local Storage",
       live: "https://coadingwithsaif.netlify.app/",
     },
 
     court: {
-      title: "Court Managnment System",
+      title: "Court Management System",
       image: "court.png",
       description:
         "     Court Management System is a web-based platform designed to manage cases, hearings, lawyers, clients, court schedules, and legal records in an organized way.",
@@ -260,7 +260,7 @@
       title: "Trousers and Shirts E-Commerce Store",
       image: "cloth.png",
       description:
-        "A trousers and shirts e-commerce store where users can browse products, view details, add items to cart, and place orders online.",
+        "An e-commerce store for trousers and shirts where users can browse products, view details, add items to cart, and place orders online.",
       tech: "HTML, CSS, JavaScript, Local Storage",
     },
 
@@ -268,16 +268,16 @@
       title: "HandCrafted Store",
       image: "shopify.png",
       description:
-        "Handcrafted Store is a modern and fully responsive Shopify eCommerce website designed with a clean, elegant, and user-friendly interface. The store focuses on delivering a seamless shopping experience through intuitive navigation, attractive product showcases, secure checkout integration, and mobile-optimized performance. I customized the layout, refined the user experience, and ensured the website maintains a premium visual identity while providing fast loading speeds and a smooth purchasing journey across all devices.",
+        "Handcrafted Store is a modern and fully responsive Shopify e-commerce website designed with a clean, elegant, and user-friendly interface. The store focuses on delivering a seamless shopping experience through intuitive navigation, attractive product showcases, secure checkout integration, and mobile-optimized performance. I customized the layout, refined the user experience, and ensured the website maintains a premium visual identity while providing fast loading speeds and a smooth purchasing journey across all devices.",
       tech: "Shopify, Liquid, JavaScript (ES6), Responsive Design",
     },
 
     AlSuffha: {
-      title: "Al Suffha Online Quran Acedmy",
+      title: "Al Suffha Online Quran Academy",
       image: "Al-Suffha.png",
       description:
         "Al Suffha Online Quran Academy is a modern and fully responsive online Quran learning platform designed with a clean, professional, and user-friendly interface for students of all ages.",
-      tech: "HTML, CSS, JavaScript, Bootstrape, Responsive Design",
+      tech: "HTML, CSS, JavaScript, Bootstrap, Responsive Design",
     },
 
     sajjadstore: {
@@ -289,7 +289,7 @@
     },
 
     pos: {
-      title: "Point Of Sale(POS)",
+      title: "Point of Sale (POS)",
       image: "POS.png",
       description:
         "Point of Sale (POS) System is a Laravel-based business management application that helps manage products, categories, sales, users, and business operations through a modern and responsive dashboard. Built with Laravel, PHP, MySQL, Blade, Tailwind CSS, and JavaScript.",
