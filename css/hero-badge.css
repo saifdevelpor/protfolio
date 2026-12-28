@@ -89,23 +89,30 @@
   width: 15px;
   height: clamp(80px, 9vw, 120px);
   flex: none;
-  border-radius: 8px 8px 2px 2px;
-  background: linear-gradient(90deg, #12634f, #369576 48%, #12634f);
-  box-shadow: 3px 4px 9px rgba(16, 45, 42, .16);
+  pointer-events: none;
 }
-.badge-lanyard::after {
+.badge-lanyard::before {
   content: "";
   position: absolute;
-  inset: 7px 6px;
-  border-left: 1px dashed rgba(225, 255, 236, .65);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--strap-length, 100%);
+  border-radius: 8px 8px 2px 2px;
+  background: repeating-linear-gradient(to bottom, transparent 0 5px, #a9dfbd 5px 9px, transparent 9px 14px) center / 1px 100% no-repeat,
+    linear-gradient(90deg, #12634f, #369576 48%, #12634f);
+  transform: rotate(var(--strap-angle, 0deg));
+  transform-origin: 50% 0;
+  box-shadow: 3px 4px 9px rgba(16, 45, 42, .16);
 }
 .profile-badge {
   position: relative;
   width: 100%;
-  transform: rotate(2deg);
+  transform: translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0) rotate(var(--drag-angle, 2deg));
   transform-origin: 50% 0;
-  transition: transform .3s ease;
 }
+.profile-badge.is-dragging { z-index: 5; }
+.profile-badge.is-dragging .badge-toggle { cursor: grabbing; }
 .badge-clip {
   position: absolute;
   z-index: 3;
@@ -152,7 +159,9 @@
   border: 0;
   border-radius: inherit;
   background: transparent;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 .badge-toggle:focus-visible { outline: 3px solid #369576; outline-offset: -5px; }
 .badge-header {
@@ -257,9 +266,6 @@
 .badge-qr img { display: block; width: 90px; height: 90px; }
 .badge-qr span { font-size: .48rem; font-weight: 800; letter-spacing: .12em; }
 .badge-hint { margin-top: 7px; color: var(--muted); font-size: .65rem; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .profile-badge:hover { transform: rotate(0deg); }
-}
 @media (max-width: 767.98px) {
   .hero .hero-visual { width: min(88%, 330px); }
   .badge-lanyard { height: 70px; }

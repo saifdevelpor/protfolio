@@ -16,7 +16,7 @@
     visible.querySelector('.badge-toggle').focus({ preventScroll: true });
     previous.inert = true;
     previous.setAttribute('aria-hidden', 'true');
-    hint.textContent = showBack ? 'Click the card to return' : 'Click the card to flip';
+    hint.textContent = showBack ? 'Drag to move · Click to return' : 'Drag to move · Click to flip';
   }
 
   front.querySelector('.badge-toggle').addEventListener('click', () => showSide(true));
