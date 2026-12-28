@@ -1,0 +1,281 @@
+/* Hanging, two-sided profile card */
+.hero { max-height: none; }
+
+/* Outlined name follows the hero's position in the viewport. */
+.hero-name-outline {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  margin: 28px 0 0;
+  padding: 4px 0;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-name-outline .outline-name {
+  flex: none;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(22, 90, 72, .3);
+  font-size: clamp(2.5rem, 10vw, 12rem);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.07em;
+  white-space: nowrap;
+  transform: translateX(var(--name-shift, 0px));
+}
+.hero-name-outline .outline-letter {
+  display: inline-block;
+  pointer-events: auto;
+  color: transparent;
+  transition: color .2s ease, -webkit-text-stroke-color .2s ease;
+}
+@media (hover: hover) {
+  .hero-name-outline .outline-letter:hover {
+    color: var(--green);
+    -webkit-text-stroke-color: var(--green);
+  }
+}
+
+/* Full-width skills ribbon */
+.hero-skills {
+  width: 110%;
+  margin: 24px -5% 0;
+  overflow: hidden;
+  background: var(--green);
+  color: #fff;
+  transform: rotate(-2deg);
+}
+.hero-skills-track { display: flex; width: max-content; }
+.hero-skills-list {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 0;
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+}
+.hero-skills-list li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: clamp(1rem, 2vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+.hero-skills-list li::after {
+  content: "✶";
+  margin: 0 15px;
+  color: #bce5d2;
+  font-size: .8em;
+}
+.hero-skills.is-ready .hero-skills-track { animation: skills-scroll 55s linear infinite; }
+.hero-skills:hover .hero-skills-track { animation-play-state: paused; }
+.hero-skills:not(.is-ready) .hero-skills-track { width: auto; }
+.hero-skills:not(.is-ready) .hero-skills-list { flex-wrap: wrap; justify-content: center; }
+@keyframes skills-scroll { to { transform: translateX(-50%); } }
+.hero .hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  padding: 0 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  isolation: isolate;
+  perspective: 1100px;
+}
+.badge-lanyard {
+  position: relative;
+  width: 15px;
+  height: clamp(80px, 9vw, 120px);
+  flex: none;
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(90deg, #12634f, #369576 48%, #12634f);
+  box-shadow: 3px 4px 9px rgba(16, 45, 42, .16);
+}
+.badge-lanyard::after {
+  content: "";
+  position: absolute;
+  inset: 7px 6px;
+  border-left: 1px dashed rgba(225, 255, 236, .65);
+}
+.profile-badge {
+  position: relative;
+  width: 100%;
+  transform: rotate(2deg);
+  transform-origin: 50% 0;
+  transition: transform .3s ease;
+}
+.badge-clip {
+  position: absolute;
+  z-index: 3;
+  top: -10px;
+  left: 50%;
+  width: 31px;
+  height: 21px;
+  transform: translateX(-50%);
+  border: 1px solid #a3b0aa;
+  border-radius: 5px;
+  background: linear-gradient(#e7ece8, #aab6af);
+  box-shadow: 0 2px 4px rgba(16, 45, 42, .2);
+  pointer-events: none;
+}
+.badge-turn {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+.profile-badge.is-flipped .badge-turn { transform: rotateY(180deg); }
+.badge-face {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #cbdad2;
+  border-radius: 17px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 20px 42px rgba(24, 50, 42, .17), 0 4px 10px rgba(24, 50, 42, .08);
+}
+.badge-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #edf2ed;
+}
+.badge-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.badge-toggle:focus-visible { outline: 3px solid #369576; outline-offset: -5px; }
+.badge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 17px;
+  border-radius: 16px 16px 0 0;
+  background: #9bd8b9;
+  color: #174e3e;
+  font-size: .63rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.badge-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: 16px;
+  padding: 18px 17px 0;
+}
+.hero .portrait-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #c5d5ce;
+  border-radius: 9px;
+  background: #080808;
+  box-shadow: none;
+}
+.hero .portrait-frame::after { content: none; }
+.hero .portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.badge-details { min-width: 0; }
+.badge-role + .badge-role { margin-top: 15px; }
+.badge-role span, .hero .experience-tag span {
+  display: block;
+  color: #53675e;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1.5;
+}
+.badge-role strong { display: block; margin-top: 3px; color: var(--deep); font-size: .87rem; line-height: 1.3; }
+.badge-identity { padding: 12px 17px 0; }
+.badge-identity strong {
+  display: block;
+  color: var(--deep);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.badge-identity span {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--deep);
+  color: #bce5d2;
+  font-size: .52rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.badge-footer { margin: auto 17px 13px; padding-top: 15px; text-align: center; }
+.badge-footer small { display: block; margin-top: 3px; color: #53675e; font-size: .55rem; font-weight: 800; letter-spacing: .14em; }
+.badge-barcode {
+  display: block;
+  height: 23px;
+  opacity: .65;
+  background: repeating-linear-gradient(90deg, #214539 0 2px, transparent 2px 4px, #214539 4px 5px, transparent 5px 8px, #214539 8px 11px, transparent 11px 13px, #214539 13px 14px, transparent 14px 18px);
+}
+.badge-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 23px 18px 17px;
+  transform: rotateY(180deg);
+  border-color: #354d43;
+  background-color: #142b25;
+  background-image: radial-gradient(#36564a 1px, transparent 1px);
+  background-size: 13px 13px;
+  color: #edf6ef;
+}
+.badge-contact, .badge-back-bottom { position: relative; pointer-events: none; }
+.badge-contact { display: flex; flex-direction: column; gap: 3px; font-size: .75rem; color: #c5d5cc; }
+.badge-contact-label { margin-bottom: 5px; color: #a9dfbd; font-size: .58rem; font-weight: 800; letter-spacing: .13em; }
+.badge-contact strong { margin-bottom: 3px; color: #fff; font-size: 1.3rem; line-height: 1.2; }
+.badge-contact a, .badge-qr { position: relative; z-index: 2; pointer-events: auto; }
+.badge-contact a { width: fit-content; max-width: 100%; overflow-wrap: anywhere; color: inherit; text-decoration: none; }
+.badge-contact a:hover { color: #fff; text-decoration: underline; }
+.badge-back-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.badge-back-note { color: #b1c5b8; font-size: .62rem; line-height: 1.5; }
+.badge-qr { display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: 7px; background: white; color: #142b25; text-decoration: none; }
+.badge-qr img { display: block; width: 90px; height: 90px; }
+.badge-qr span { font-size: .48rem; font-weight: 800; letter-spacing: .12em; }
+.badge-hint { margin-top: 7px; color: var(--muted); font-size: .65rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .profile-badge:hover { transform: rotate(0deg); }
+}
+@media (max-width: 767.98px) {
+  .hero .hero-visual { width: min(88%, 330px); }
+  .badge-lanyard { height: 70px; }
+  .hero-name-outline { margin-top: 24px; }
+  .hero-name-outline .outline-name { font-size: 10.5vw; -webkit-text-stroke-width: 1px; }
+}
+@media (max-width: 380px) {
+  .hero .hero-visual { width: min(92%, 300px); }
+  .badge-body { gap: 10px; padding: 15px 12px; }
+  .badge-role strong { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-badge, .badge-turn { transition: none; }
+  .hero-name-outline .outline-name { transform: none; }
+  .hero-skills.is-ready .hero-skills-track { animation: none; }
+  .hero-skills-track { width: auto; }
+  .hero-skills-list { flex-wrap: wrap; justify-content: center; }
+  .hero-skills-list[aria-hidden="true"] { display: none; }
+}

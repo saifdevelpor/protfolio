@@ -12,7 +12,7 @@
   <meta property="og:title" content="M Saif Ali | PHP Laravel Developer">
   <meta property="og:description"
     content="Building secure, scalable and business-focused web applications with Laravel, PHP and MySQL.">
-  <meta property="og:image" content="saif.png">
+  <meta property="og:image" content="profile.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <link href="css/hero-badge.css" rel="stylesheet">
 </head>
 
 <body>
@@ -72,10 +73,63 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="portrait-frame"><img src="saif.png" alt="M Saif Ali, PHP Laravel Developer" fetchpriority="high">
+          <div class="badge-lanyard" aria-hidden="true"></div>
+          <div class="profile-badge">
+            <span class="badge-clip" aria-hidden="true"></span>
+            <div class="badge-turn">
+              <div class="badge-face badge-front">
+                <button class="badge-toggle" type="button" aria-label="Show contact side of profile card"></button>
+                <div class="badge-header" aria-hidden="true"><span>PORTFOLIO</span><span>DEV · 01</span></div>
+                <div class="badge-body">
+                  <div class="portrait-frame"><img src="profile.jpg" alt="M Saif Ali, PHP Laravel Developer" fetchpriority="high"></div>
+                  <div class="badge-details">
+                    <div class="badge-role"><span>ROLE</span><strong>PHP Laravel Developer</strong></div>
+                    <div class="badge-role"><span>DEPT</span><strong>Backend</strong></div>
+                    <div class="badge-role"><span>EXP</span><strong>3+ yrs</strong></div>
+                  </div>
+                </div>
+                <div class="badge-identity">
+                  <strong>M Saif Ali</strong>
+                  <span>AVAILABLE FOR SELECT PROJECTS</span>
+                </div>
+                <div class="badge-footer">
+                  <span class="badge-barcode" aria-hidden="true"></span>
+                  <small aria-hidden="true">SA · 01</small>
+                </div>
+              </div>
+              <div class="badge-face badge-back" aria-hidden="true" inert>
+                <button class="badge-toggle" type="button" aria-label="Show portrait side of profile card"></button>
+                <div class="badge-contact">
+                  <span class="badge-contact-label">CONTACT DETAILS</span>
+                  <strong>M Saif Ali</strong>
+                  <a href="mailto:alifarooka80@gmail.com">alifarooka80@gmail.com</a>
+                  <a href="tel:+923272000339">+92 327 2000339</a>
+                  <span>Sargodha, Pakistan</span>
+                </div>
+                <div class="badge-back-bottom">
+                  <div class="badge-back-note">Thoughtful code.<br>Useful outcomes.</div>
+                  <a class="badge-qr" href="https://www.linkedin.com/in/muhammadsaialifarooka/" target="_blank" rel="noopener noreferrer" aria-label="Open M Saif Ali on LinkedIn">
+                    <img src="linkedin-qr.svg" alt="" width="88" height="88">
+                    <span>LINKEDIN</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="experience-tag"><strong>3+</strong><span>YEARS<br>EXPERIENCE</span></div>
-          <div class="code-note"><i class="bi bi-braces"></i><span>Thoughtful code.<br>Useful outcomes.</span></div>
+          <span class="badge-hint">Click the card to flip</span>
+        </div>
+      </div>
+      <div class="hero-name-outline" aria-hidden="true"><span class="outline-name"><span class="outline-letter">M</span> <span class="outline-letter">S</span><span class="outline-letter">A</span><span class="outline-letter">I</span><span class="outline-letter">F</span> <span class="outline-letter">A</span><span class="outline-letter">L</span><span class="outline-letter">I</span> <span class="outline-letter">F</span><span class="outline-letter">A</span><span class="outline-letter">R</span><span class="outline-letter">O</span><span class="outline-letter">O</span><span class="outline-letter">K</span><span class="outline-letter">A</span></span></div>
+      <div class="hero-skills" aria-label="Technology skills">
+        <div class="hero-skills-track">
+          <ul class="hero-skills-list">
+            <li>PHP</li><li>Laravel</li><li>MySQL</li><li>REST APIs</li>
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>Tailwind CSS</li>
+            <li>WordPress</li><li>Elementor</li><li>Dart</li><li>Flutter</li>
+            <li>Git</li><li>GitHub</li><li>VS Code</li><li>Postman</li>
+            <li>Hostinger</li><li>cPanel</li><li>Namecheap</li>
+            <li>ChatGPT</li><li>Claude</li><li>Cursor</li><li>Codex</li><li>DeepSeek</li><li>Gemini</li>
+          </ul>
         </div>
       </div>
       <div class="hero-bottom">
@@ -975,6 +1029,9 @@
   </dialog>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/script.js" defer></script>
+  <script src="js/hero-badge.js" defer></script>
+  <script src="js/hero-name.js" defer></script>
+  <script src="js/hero-skills.js" defer></script>
 </body>
 
 </html>
