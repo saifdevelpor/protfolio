@@ -5,6 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fa">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+    } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
   <title>M Saif Ali | PHP Laravel Developer</title>
   <meta name="description"
     content="Portfolio of M Saif Ali, a PHP Laravel Developer specializing in Laravel, PHP, MySQL, REST APIs, business applications, dashboards and e-commerce solutions.">
@@ -31,8 +36,11 @@
       <a class="navbar-brand" href="#home" aria-label="M Saif Ali home"><span class="brand-mark">SA</span><span>M Saif
           Ali<small>PHP LARAVEL DEVELOPER</small></span></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
-        aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation"><span
-          class="navbar-toggler-icon"></span></button>
+        aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
       <div class="collapse navbar-collapse" id="siteNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li><a class="nav-link" href="#home">Home</a></li>
@@ -49,8 +57,18 @@
                 class="bi bi-arrow-up-right"></i></a></li>
         </ul>
       </div>
+      <button class="theme-switch" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5a8.5 8.5 0 1 0 10.6 10.6Z"></path>
+        </svg>
+      </button>
     </div>
   </nav>
+
 
   <main id="main">
     <section class="hero" id="home">
