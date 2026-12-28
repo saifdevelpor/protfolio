@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+    } catch { document.documentElement.dataset.theme = 'light'; }
+    document.documentElement.dataset.bsTheme = document.documentElement.dataset.theme;
+  </script>
+  <title>Project Case Study | M Saif Ali</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/case-study.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html#home" aria-label="M Saif Ali home"><span class="brand-mark">SA</span><span>M Saif
+          Ali<small>PHP LARAVEL DEVELOPER</small></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+        aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li><a class="nav-link" href="index.html#about">About</a></li>
+          <li><a class="nav-link" href="index.html#skills">Skills</a></li>
+          <li><a class="nav-link" href="index.html#experience">Experience</a></li>
+          <li><a class="nav-link active" aria-current="location" href="index.html#projects">Projects</a></li>
+          <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+          <li class="ms-lg-2 d-xl-none"><a class="btn btn-primary btn-sm nav-cta" href="index.html#contact">Hire Me <i
+                class="bi bi-arrow-up-right"></i></a></li>
+        </ul>
+      </div>
+      <a class="btn btn-primary btn-sm nav-cta nav-cta-desktop d-none d-xl-inline-flex" href="index.html#contact">Hire Me <i
+          class="bi bi-arrow-up-right"></i></a>
+      <button class="theme-switch" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5a8.5 8.5 0 1 0 10.6 10.6Z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+  <main class="cs-container cs-page-main" id="main">
+    <div id="studyContent" hidden>
+      <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="index.html#projects">Projects</a><span aria-hidden="true">/</span><span id="studyCrumb"></span></nav>
+      <section class="cs-hero">
+        <p class="cs-eyebrow">PROJECT CASE STUDY</p>
+        <h1 id="studyTitle"></h1>
+        <p class="cs-intro" id="studyOverview"></p>
+        <a class="cs-primary" id="studyLive" target="_blank" rel="noopener noreferrer" hidden>Visit live project ↗</a>
+      </section>
+      <figure class="cs-preview">
+        <div class="cs-window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="cs-preview-window" tabindex="0" role="region" aria-label="Project screenshot preview">
+          <img id="studyImage" alt="">
+        </div>
+        <figcaption>Project preview <a id="studyFullImage" target="_blank" rel="noopener">View full screenshot ↗</a></figcaption>
+      </figure>
+      <div class="cs-layout">
+        <div class="cs-sections">
+          <section><p class="cs-eyebrow">01 / CONTEXT</p><h2>The challenge</h2><p id="studyChallenge"></p></section>
+          <section><p class="cs-eyebrow">02 / APPROACH</p><h2>The solution</h2><p id="studySolution"></p></section>
+          <section><p class="cs-eyebrow">03 / CAPABILITIES</p><h2>Key features</h2><ul class="cs-features" id="studyFeatures"></ul></section>
+          <section><p class="cs-eyebrow">04 / IMPLEMENTATION</p><h2>Design &amp; implementation</h2><p id="studyImplementation"></p></section>
+          <section><p class="cs-eyebrow">05 / TAKEAWAYS</p><h2>Project takeaways</h2><p id="studyTakeaways"></p></section>
+        </div>
+        <aside class="cs-facts">
+          <h2>Project details</h2>
+          <dl><dt>Project</dt><dd id="studyClient"></dd><dt>Category</dt><dd id="studyCategory"></dd></dl>
+          <h3>Technologies</h3><div class="cs-tags" id="studyTech"></div>
+        </aside>
+      </div>
+      <nav class="cs-pagination" aria-label="Case studies"><a href="index.html#projects">← Back to projects</a><a id="nextStudy" href="index.html#projects">Next case study →</a></nav>
+    </div>
+    <section class="cs-missing" id="studyMissing" hidden>
+      <h1>Project not found</h1><p>Choose a project from the portfolio to view its case study.</p>
+      <a class="cs-primary" href="index.html#projects">View all projects</a>
+    </section>
+    <noscript><p>Enable JavaScript to view the case study. <a href="index.html#projects">Back to projects</a></p></noscript>
+  </main>
+  <footer class="cs-site-footer">
+    <div class="cs-container">
+      <div class="cs-footer-top">
+        <div><a class="cs-footer-brand" href="index.html#home">M Saif Ali</a><p>PHP Laravel Developer · Building practical, scalable web applications.</p></div>
+        <div class="cs-footer-links">
+          <a href="https://www.linkedin.com/in/muhammadsaialifarooka/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/saifdevelpor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="mailto:alifarooka80@gmail.com">Email ↗</a>
+        </div>
+      </div>
+      <div class="cs-copyright">© <span id="studyYear">2026</span> M Saif Ali. All rights reserved.</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/case-study-data.js" defer></script>
+  <script src="js/case-study.js" defer></script>
+  <script src="js/theme.js" defer></script>
+</body>
+</html>

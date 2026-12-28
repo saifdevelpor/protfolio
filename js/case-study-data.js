@@ -1,0 +1,86 @@
+// Project information shared by the case-study page.
+window.caseStudies = {
+  attendance: {
+    title: "Attendance Management System",
+    client: "WebCrazier",
+    category: "Business application",
+    image: "attendance.png",
+    live: "https://webcrazier.com/",
+    overview: "A Laravel-based system for managing employee and student attendance, with login, attendance records, reporting and an admin dashboard.",
+    challenge: "Attendance records need to be easy to maintain and review across daily operations.",
+    solution: "The application brings attendance recording, reporting and administration into one dashboard.",
+    implementation: "Laravel and PHP support the application workflows, while MySQL stores attendance data. The dashboard groups daily records and reporting tools so administrators can move between them easily.",
+    takeaways: "Keeping records and reports together gives administrators a consistent place to review attendance and manage routine updates.",
+    features: ["Login and authentication", "Employee and student attendance records", "Attendance reporting", "Admin dashboard"],
+    technologies: ["Laravel", "PHP", "MySQL", "Bootstrap", "JavaScript"]
+  },
+  mergersales: {
+    title: "MergerSales Business Listing",
+    client: "MergerSales",
+    category: "Business platform",
+    image: "mergersale.png",
+    live: "http://mergersales.com/",
+    overview: "A business listing website for businesses available for sale or partnership, with listing management and contact tools.",
+    challenge: "Business owners and interested buyers need a clear way to discover listings and get in touch.",
+    solution: "The platform presents business listings alongside tools for managing listings and contact requests.",
+    implementation: "The listing experience separates business information from management tools. Laravel, PHP and MySQL support the listing data, while Bootstrap helps structure the interface.",
+    takeaways: "A clear listing and contact flow helps visitors evaluate opportunities and reach the relevant business owners.",
+    features: ["Business listings", "Sale and partnership listings", "Listing management", "Contact system"],
+    technologies: ["Laravel", "PHP", "MySQL", "Bootstrap"]
+  },
+  shopify: {
+    title: "HandCrafted Store",
+    client: "HandCrafted Store",
+    category: "Shopify storefront",
+    image: "shopify.png",
+    live: "https://handcraftedstore-store.myshopify.com/",
+    overview: "A responsive Shopify e-commerce storefront with product showcases, intuitive navigation and a streamlined purchasing experience.",
+    challenge: "The store needs to present handcrafted products clearly across desktop and mobile screens.",
+    solution: "The storefront uses a refined layout, accessible navigation and a responsive shopping experience.",
+    implementation: "Shopify and Liquid shape the storefront templates. Product presentation and navigation are adapted for smaller screens, with checkout integrated into the shopping flow.",
+    takeaways: "The storefront keeps products easy to explore while maintaining a consistent visual identity across devices.",
+    features: ["Product showcases", "Store navigation", "Checkout integration", "Mobile-responsive storefront"],
+    technologies: ["Shopify", "Liquid", "JavaScript", "Responsive design"]
+  },
+  AlSuffha: {
+    title: "Al Suffha Online Quran Academy",
+    client: "Al Suffha",
+    category: "Online learning",
+    image: "Al-Suffha.png",
+    live: "https://alsuffhaquranacedmy.netlify.app/",
+    overview: "A responsive online Quran learning platform designed for students of all ages.",
+    challenge: "Students need a clear, approachable way to explore an online Quran learning platform.",
+    solution: "The website presents the academy through a clean, responsive interface that works across screen sizes.",
+    implementation: "HTML and CSS structure the academy pages, with Bootstrap supporting responsive layouts and JavaScript available for interface interactions.",
+    takeaways: "The layout keeps academy information approachable for students using phones, tablets and desktop screens.",
+    features: ["Online academy presentation", "Student-friendly interface", "Responsive page layouts"],
+    technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"]
+  },
+  sajjadstore: {
+    title: "Sajjad Discount Mart",
+    client: "Sajjad Discount Mart",
+    category: "E-commerce",
+    image: "sajjadstore.png",
+    live: "https://sajjaddiscountmart.store/",
+    overview: "An online store where customers can browse products, view details, add items to a cart and place orders.",
+    challenge: "Customers need a straightforward way to find products and complete an order.",
+    solution: "The store connects product browsing, product details and the cart in a responsive shopping flow.",
+    implementation: "Shopify and Liquid support the storefront pages. The product browsing and cart experience is arranged for customers shopping across different screen sizes.",
+    takeaways: "Customers can move from finding an item to placing an order through a straightforward shopping flow.",
+    features: ["Product browsing", "Product details", "Shopping cart", "Online ordering"],
+    technologies: ["Shopify", "Liquid", "JavaScript", "Responsive design"]
+  },
+  pos: {
+    title: "Point of Sale (POS)",
+    client: "Point of Sale",
+    category: "Business application",
+    image: "POS.png",
+    overview: "A Laravel-based point-of-sale application for managing products, categories, sales, users and business operations through a responsive dashboard.",
+    challenge: "Business teams need a central place to manage sales and inventory-related information.",
+    solution: "A responsive dashboard brings products, categories, sales and user management together.",
+    implementation: "Laravel, PHP and MySQL support the application and its data. Blade, Tailwind CSS and JavaScript provide the dashboard interface for managing business operations.",
+    takeaways: "A central dashboard gives teams a consistent place to work with sales, products, categories and users.",
+    features: ["Product and category management", "Sales management", "User management", "Responsive dashboard"],
+    technologies: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS", "JavaScript"]
+  }
+};

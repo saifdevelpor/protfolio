@@ -38,36 +38,6 @@
     updateNavbar();
   }
 
-  // Dark / Light mode
-  const themeToggle = document.getElementById("themeToggle");
-  const html = document.documentElement;
-  function getPreferredTheme() {
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches)
-      return "dark";
-    return localStorage.getItem("theme") || "light";
-  }
-  function setTheme(theme) {
-    html.setAttribute("data-bs-theme", theme);
-    localStorage.setItem("theme", theme);
-    const sunIcon = themeToggle?.querySelector(".sun-icon");
-    const moonIcon = themeToggle?.querySelector(".moon-icon");
-    if (theme === "dark") {
-      sunIcon?.classList.add("d-none");
-      moonIcon?.classList.remove("d-none");
-    } else {
-      sunIcon?.classList.remove("d-none");
-      moonIcon?.classList.add("d-none");
-    }
-  }
-  if (themeToggle) {
-    setTheme(getPreferredTheme());
-    themeToggle.addEventListener("click", function () {
-      setTheme(
-        html.getAttribute("data-bs-theme") === "dark" ? "light" : "dark",
-      );
-    });
-  }
-
   // Download CV (placeholder – set href to your CV file)
   const downloadCv = document.getElementById("downloadCv");
   if (downloadCv) {
@@ -164,165 +134,6 @@
     });
   });
 
-  // Project modal data
-  const projectData = {
-    attendance: {
-      title: "Attendance Management System",
-      description:
-        "A Laravel-based system to manage employee or student attendance with login authentication, daily attendance records, reporting and admin dashboard.",
-      tech: "Laravel, PHP, MySQL, Bootstrap, JavaScript",
-      live: "#",
-      github: "#",
-    },
-    school: {
-      title: "School Management System",
-      description:
-        "A complete system for managing students, teachers, classes, fee management, attendance tracking and reporting.",
-      tech: "Laravel, PHP, MySQL, Bootstrap",
-      live: "#",
-      github: "#",
-    },
-    property: {
-      title: "Property Management System",
-      description:
-        "A web platform where users can list and browse properties. Includes admin dashboard, property listings and search features.",
-      tech: "Laravel, PHP, MySQL, JavaScript",
-      live: "#",
-      github: "#",
-    },
-    mergersales: {
-      title: "MergerSales Business Listing Platform",
-      description:
-        "A business listing website where users can list businesses for sale or partnerships. Includes listing management and contact system.",
-      tech: "Laravel, PHP, MySQL, Bootstrap",
-      live: "#",
-      github: "#",
-    },
-    fbws: {
-      title: "FBWS Website",
-      description:
-        "A responsive corporate website designed to present business services and information.",
-      tech: "HTML, CSS, JavaScript, Bootstrap, PHP",
-      live: "#",
-      github: "#",
-    },
-    ecommerce: {
-      title: "E-Commerce Store",
-      description:
-        "A full-featured online store built with Laravel including product catalog, shopping cart, checkout, order management, and admin panel for inventory and sales.",
-      tech: "Laravel, PHP, MySQL, Bootstrap, JavaScript",
-      live: "#",
-      github: "#",
-    },
-    focus: {
-      title: "Focus on Today",
-      image: "js_projects.png",
-      description:
-        "A JavaScript-based goal tracking project where users can add their daily goals, mark them complete, and stay focused on today’s tasks.",
-      tech: "HTML, CSS, JavaScript, Local Storage",
-      live: "https://grand-madeleine-6471de.netlify.app/",
-    },
-    Portfolio: {
-      title: "Portfolio Website",
-      image: "Portfolio.png",
-      description:
-        "A personal portfolio website showcasing skills, experience, projects, and professional journey in a clean and responsive layout.",
-      tech: "HTML, CSS, JavaScript, Local Storage",
-      live: "https://saifaliportfolio1.netlify.app/",
-    },
-    react: {
-      title: "React Project",
-      image: "coading.png",
-      description:
-        "  Coding with Saif is a web development learning website where students can learn HTML, CSS, JavaScript, Bootstrap, PHP, and Laravel with practical guidance.",
-      tech: "HTML, CSS, JavaScript, Local Storage",
-      live: "https://coadingwithsaif.netlify.app/",
-    },
-
-    court: {
-      title: "Court Management System",
-      image: "court.png",
-      description:
-        "     Court Management System is a web-based platform designed to manage cases, hearings, lawyers, clients, court schedules, and legal records in an organized way.",
-      tech: "HTML, CSS, JavaScript, Local Storage",
-      live: "https://courtmanagmentsyatem.netlify.app/",
-    },
-
-    mms: {
-      title: "Multi Mail System",
-      image: "mms.png",
-      description:
-        "       MMS (Multi Mail System) is a web-based platform where users can send emails to multiple people at the same time quickly and efficiently.",
-      tech: "HTML, CSS, JavaScript, Local Storage",
-    },
-
-    cloth: {
-      title: "Trousers and Shirts E-Commerce Store",
-      image: "cloth.png",
-      description:
-        "An e-commerce store for trousers and shirts where users can browse products, view details, add items to cart, and place orders online.",
-      tech: "HTML, CSS, JavaScript, Local Storage",
-    },
-
-    shopify: {
-      title: "HandCrafted Store",
-      image: "shopify.png",
-      description:
-        "Handcrafted Store is a modern and fully responsive Shopify e-commerce website designed with a clean, elegant, and user-friendly interface. The store focuses on delivering a seamless shopping experience through intuitive navigation, attractive product showcases, secure checkout integration, and mobile-optimized performance. I customized the layout, refined the user experience, and ensured the website maintains a premium visual identity while providing fast loading speeds and a smooth purchasing journey across all devices.",
-      tech: "Shopify, Liquid, JavaScript (ES6), Responsive Design",
-    },
-
-    AlSuffha: {
-      title: "Al Suffha Online Quran Academy",
-      image: "Al-Suffha.png",
-      description:
-        "Al Suffha Online Quran Academy is a modern and fully responsive online Quran learning platform designed with a clean, professional, and user-friendly interface for students of all ages.",
-      tech: "HTML, CSS, JavaScript, Bootstrap, Responsive Design",
-    },
-
-    sajjadstore: {
-      title: "Sajjad Discount Mart",
-      image: "sajjadstore.png",
-      description:
-        "Sajjad Discount Mart e-commerce store where users can browse products, view details, add items to cart, and place orders online.",
-      tech: "Shopify, Liquid, JavaScript (ES6), Responsive Design",
-    },
-
-    pos: {
-      title: "Point of Sale (POS)",
-      image: "POS.png",
-      description:
-        "Point of Sale (POS) System is a Laravel-based business management application that helps manage products, categories, sales, users, and business operations through a modern and responsive dashboard. Built with Laravel, PHP, MySQL, Blade, Tailwind CSS, and JavaScript.",
-      tech: "JS, Laravel, JavaScript (ES6), Responsive Design",
-    },
-  };
-
-  const projectModal = document.getElementById("projectModal");
-  if (projectModal) {
-    projectModal.addEventListener("show.bs.modal", function (e) {
-      const trigger = e.relatedTarget;
-      const key = trigger?.getAttribute("data-project");
-      const data = key ? projectData[key] : null;
-      if (data) {
-        document.getElementById("projectModalLabel").textContent = data.title;
-        document.getElementById("modalDescription").textContent =
-          data.description;
-        const card = trigger?.closest(".project-card") || trigger;
-        const image =
-          card?.querySelector(".project-image")?.getAttribute("data-image") ||
-          "";
-        const live = card?.getAttribute("data-live") || data.live || "#";
-        document.getElementById("modalTech").textContent = data.tech;
-        document.getElementById("modalScreenshot").src = image;
-        document.getElementById("modalLiveBtn").href = live;
-        document.getElementById("modalGitHubBtn").href = data.github;
-        document
-          .getElementById("modalLiveBtn")
-          .classList.toggle("disabled", live === "#");
-      }
-    });
-  }
-
   // Animated counters
   function animateCounter(el, target, duration) {
     const start = 0;
@@ -405,12 +216,13 @@ document.querySelectorAll(".project-card").forEach(function (card) {
 const sectionNavLinks = [...document.querySelectorAll(".navbar .nav-link[href^='#']")];
 const sectionNavTargets = sectionNavLinks
   .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
-  .filter((item) => item.section);
+  .filter((item) => item.section)
+  .sort((a, b) => a.section.compareDocumentPosition(b.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
 let navUpdatePending = false;
 function updateCurrentSection() {
   navUpdatePending = false;
   const markerY = Math.min(window.innerHeight * 0.34, 280);
-  let current = sectionNavTargets[0];
+  let current;
   sectionNavTargets.forEach((item) => {
     if (item.section.getBoundingClientRect().top <= markerY) current = item;
   });

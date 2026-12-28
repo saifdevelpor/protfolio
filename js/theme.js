@@ -7,6 +7,7 @@
 
   function applyTheme(theme) {
     root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+    root.dataset.bsTheme = root.dataset.theme;
     if (toggle) {
       const label = root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
       toggle.setAttribute('aria-label', label);

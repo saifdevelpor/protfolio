@@ -239,6 +239,36 @@
 [data-theme="dark"] .certificate-link,
 [data-theme="dark"] .project-details-btn { color: var(--accent-secondary); }
 
+/* Keep project text readable on each theme's card surface. */
+#projectGrid .project-card { position: relative; }
+#projectGrid .case-study-link { color: inherit; text-decoration: none; }
+#projectGrid .case-study-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+#projectGrid .case-study-link:focus-visible::after {
+  outline: 2px solid var(--brand-color);
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+#projectGrid .project-card-actions { position: relative; z-index: 2; }
+#projectGrid .case-study-link:hover { text-decoration: underline; }
+.project-card .card-title { color: #17332d; }
+.project-card .card-text { color: #465650 !important; }
+[data-theme="dark"] .project-card .card-title { color: var(--text-main); }
+[data-theme="dark"] .project-card .card-text { color: var(--text-secondary) !important; }
+
+#projectGrid .card-title { color: #152b25; }
+#projectGrid .card-text { color: #35443e !important; }
+#projectGrid .project-card-actions .btn-outline-primary {
+  --bs-btn-color: #126451;
+  --bs-btn-border-color: #126451;
+}
+[data-theme="dark"] #projectGrid .card-title { color: var(--text-main); }
+[data-theme="dark"] #projectGrid .card-text { color: #cbd5e1 !important; }
+[data-theme="dark"] #projectGrid .project-card-actions .btn-outline-primary {
+  --bs-btn-color: var(--accent-secondary);
+  --bs-btn-border-color: var(--accent-secondary);
+  --bs-btn-hover-color: white;
+}
+
 /* Separate navigation groups on wide screens. */
 [data-theme="dark"] .navbar {
   background: transparent;
