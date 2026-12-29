@@ -1,0 +1,119 @@
+#apps .app-project-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+#apps .app-project-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--brand-border);
+  border-radius: 24px;
+  background: var(--brand-surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 8%);
+}
+
+#apps .app-project-card > .project-content {
+  grid-column: 1;
+  grid-row: 1;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: transparent;
+}
+
+#apps .app-project-card .project-type {
+  color: var(--brand-color);
+  letter-spacing: .12em;
+  font-size: .7rem;
+}
+
+#apps .app-project-card h3 {
+  margin: .7rem 0;
+  font-size: clamp(1.65rem, 3vw, 2.7rem);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+}
+
+#apps .app-project-card .project-content > p:not(.project-type) {
+  max-width: 34rem;
+  font-size: clamp(.95rem, 1.4vw, 1.08rem);
+  line-height: 1.65;
+}
+
+#apps .app-project-card .app-project-image {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex !important;
+  width: 100%;
+  height: clamp(330px, 42vw, 510px);
+  padding: 2.5rem 1.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background-color: #294c91;
+  background-image: radial-gradient(#ffffff38 1px, transparent 1px),
+    linear-gradient(145deg, #4169b2, #20396c);
+  background-size: 18px 18px, auto;
+}
+
+#apps .app-project-card:nth-child(2) .app-project-image {
+  background-color: #205a55;
+  background-image: radial-gradient(#ffffff38 1px, transparent 1px),
+    linear-gradient(145deg, #35837a, #17463f);
+}
+
+#apps .app-phone-screen {
+  position: relative;
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 702 / 1600;
+  overflow: hidden;
+  border: 5px solid #19212d;
+  border-radius: clamp(18px, 2.5vw, 30px);
+  background: #19212d;
+  box-shadow: 0 20px 35px rgb(0 0 0 / 35%), 0 0 0 1px #ffffff55;
+}
+
+#apps .app-project-card .app-phone-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+#apps .app-open-screenshot {
+  margin-top: 1.4rem;
+}
+
+[data-theme="dark"] #apps .app-project-card {
+  background: var(--card-bg);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] #apps .app-project-card .project-type { color: var(--accent-secondary); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #apps .app-phone-screen { transition: transform .3s ease; }
+  #apps .app-project-image:hover .app-phone-screen { transform: translateY(-5px); }
+  #apps .app-project-card:hover .app-phone-screen img { transform: none; }
+}
+
+@media (max-width: 767.98px) {
+  #apps .app-project-card { grid-template-columns: minmax(0, 1fr); }
+  #apps .app-project-card > .project-content { grid-column: 1; grid-row: 2; }
+  #apps .app-project-card .app-project-image {
+    grid-column: 1;
+    grid-row: 1;
+    height: clamp(310px, 95vw, 420px);
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #apps .app-phone-screen { transition: none; }
+}

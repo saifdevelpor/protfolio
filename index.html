@@ -52,6 +52,11 @@
   <link href="css/theme.css" rel="stylesheet">
   <link href="css/experience.css" rel="stylesheet">
   <link href="css/featured-projects.css" rel="stylesheet">
+  <link href="css/site-footer.css" rel="stylesheet">
+  <link href="css/contact.css" rel="stylesheet">
+  <link href="css/reviews.css" rel="stylesheet">
+  <link href="css/services.css" rel="stylesheet">
+  <link href="css/apps.css" rel="stylesheet">
   <meta name="google-site-verification" content="XqD8sAEmWRzPpBpyvgLyiB8pDbKX5elIKvtiN-qdGoI" />
   <script type="application/ld+json">
 {
@@ -577,8 +582,8 @@
           <!-- Portfolio App -->
           <article class="project-card app-project-card"><button class="app-project-image" type="button"
               data-bs-toggle="modal" data-bs-target="#appScreenshotModal"
-              aria-label="Open full screenshot of M Saif Ali Portfolio App"><img src="mobileapplication.jpeg"
-                alt="Mobile screenshot of the M Saif Ali Portfolio App home screen" loading="lazy"></button>
+              aria-label="Open full screenshot of M Saif Ali Portfolio App"><span class="app-phone-screen"><img src="mobileapplication.jpeg"
+                alt="Mobile screenshot of the M Saif Ali Portfolio App home screen" loading="lazy"></span></button>
             <div class="project-content">
               <p class="project-type">MOBILE APPLICATION</p>
               <h3>M Saif Ali Portfolio App</h3>
@@ -594,7 +599,7 @@
           <article class="project-card app-project-card">
             <button class="app-project-image" type="button" data-bs-toggle="modal"
               data-bs-target="#moneyScreenshotModal" aria-label="Open full screenshot of Saif Money Manager">
-              <img src="saif_money_manager.jpeg" alt="Saif Money Manager mobile application dashboard" loading="lazy">
+              <span class="app-phone-screen"><img src="saif_money_manager.jpeg" alt="Saif Money Manager mobile application dashboard" loading="lazy"></span>
             </button>
 
             <div class="project-content">
@@ -652,8 +657,13 @@
               <p>Bug fixing, feature development, optimization and maintenance for Laravel applications.</p>
             </article>
           </div>
-          <aside class="service-visual"><img src="POS.png" alt="Point of Sale business dashboard project screenshot"
-              loading="lazy">
+          <aside class="service-visual">
+            <div class="service-visual-label"><span><i class="bi bi-window-stack" aria-hidden="true"></i> Project spotlight</span><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></div>
+            <div class="service-laptop">
+              <div class="service-laptop-screen">
+                <img src="POS.png" alt="Point of Sale business dashboard project screenshot" loading="lazy">
+              </div>
+            </div>
             <div class="service-visual-caption"><span>BUILT AROUND REAL WORKFLOWS</span><strong>Business tools that make
                 work simpler.</strong><small>Laravel · PHP · MySQL</small></div>
           </aside>
@@ -668,85 +678,176 @@
           <h2>Reviews &amp;<br><span>recommendations.</span></h2>
         </div>
         <div class="reviews-grid">
-          <article class="review-card">
-            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><span
-              class="review-quote bi bi-quote" aria-hidden="true"></span>
-            <blockquote>“Saif delivered our attendance system on time with clean code. He's responsive and great to work
-              with.”</blockquote>
-            <div class="review-author"><span class="review-avatar">HK</span>
-              <div><strong>Hamza Khan</strong><small>CEO, WebCrazier</small></div>
-            </div>
+          <article class="review-flip">
+            <button class="review-flip-button" type="button" aria-label="Toggle review by Hamza Khan" aria-describedby="review-quote-1" aria-pressed="false">
+              <span class="review-flip-inner">
+                <span class="review-flip-face review-flip-front">
+                  <span class="review-flip-icon" aria-hidden="true"><i class="bi bi-chat-quote"></i></span>
+                  <span class="review-flip-label">Client review 01</span>
+                  <span class="review-flip-name">Hamza Khan</span>
+                  <span class="review-flip-role">CEO, WebCrazier</span>
+                  <span class="review-flip-hint">Hover or tap to read <i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                </span>
+                <span class="review-flip-face review-flip-back" aria-hidden="true">
+                  <span class="review-flip-stars" aria-label="5 out of 5 stars" role="img">★★★★★</span>
+                  <span class="review-flip-quote" id="review-quote-1">“Saif delivered our attendance system on time with clean code. He's responsive and great to work with.”</span>
+                  <span class="review-flip-name">Hamza Khan</span>
+                  <span class="review-flip-hint">Flip back <i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                </span>
+              </span>
+            </button>
           </article>
-          <article class="review-card">
-            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><span
-              class="review-quote bi bi-quote" aria-hidden="true"></span>
-            <blockquote>“The school management system is robust and easy to use. Strong Laravel skills and professional
-              approach.”</blockquote>
-            <div class="review-author"><span class="review-avatar">MR</span>
-              <div><strong>Maria Riaz</strong><small>School Administrator</small></div>
-            </div>
+          <article class="review-flip">
+            <button class="review-flip-button" type="button" aria-label="Toggle review by Maria Riaz" aria-describedby="review-quote-2" aria-pressed="false">
+              <span class="review-flip-inner">
+                <span class="review-flip-face review-flip-front">
+                  <span class="review-flip-icon" aria-hidden="true"><i class="bi bi-chat-quote"></i></span>
+                  <span class="review-flip-label">Client review 02</span>
+                  <span class="review-flip-name">Maria Riaz</span>
+                  <span class="review-flip-role">School Administrator</span>
+                  <span class="review-flip-hint">Hover or tap to read <i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                </span>
+                <span class="review-flip-face review-flip-back" aria-hidden="true">
+                  <span class="review-flip-stars" aria-label="5 out of 5 stars" role="img">★★★★★</span>
+                  <span class="review-flip-quote" id="review-quote-2">“The school management system is robust and easy to use. Strong Laravel skills and professional approach.”</span>
+                  <span class="review-flip-name">Maria Riaz</span>
+                  <span class="review-flip-hint">Flip back <i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                </span>
+              </span>
+            </button>
           </article>
-          <article class="review-card">
-            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><span
-              class="review-quote bi bi-quote" aria-hidden="true"></span>
-            <blockquote>“Excellent backend developer. He delivered a scalable property listing solution we're happy
-              with.”</blockquote>
-            <div class="review-author"><span class="review-avatar">SH</span>
-              <div><strong>Sara Hassan</strong><small>Business Owner</small></div>
-            </div>
+          <article class="review-flip">
+            <button class="review-flip-button" type="button" aria-label="Toggle review by Sara Hassan" aria-describedby="review-quote-3" aria-pressed="false">
+              <span class="review-flip-inner">
+                <span class="review-flip-face review-flip-front">
+                  <span class="review-flip-icon" aria-hidden="true"><i class="bi bi-chat-quote"></i></span>
+                  <span class="review-flip-label">Client review 03</span>
+                  <span class="review-flip-name">Sara Hassan</span>
+                  <span class="review-flip-role">Business Owner</span>
+                  <span class="review-flip-hint">Hover or tap to read <i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                </span>
+                <span class="review-flip-face review-flip-back" aria-hidden="true">
+                  <span class="review-flip-stars" aria-label="5 out of 5 stars" role="img">★★★★★</span>
+                  <span class="review-flip-quote" id="review-quote-3">“Excellent backend developer. He delivered a scalable property listing solution we're happy with.”</span>
+                  <span class="review-flip-name">Sara Hassan</span>
+                  <span class="review-flip-hint">Flip back <i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                </span>
+              </span>
+            </button>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contact">
-      <div class="container contact-inner">
-        <div class="contact-layout">
-          <div class="contact-copy">
-            <p class="kicker">HAVE A PROJECT IN MIND?</p>
-            <h2>Let's Build Something<br><span>Together.</span></h2>
-            <p>M Saif Ali is a PHP Laravel Developer with 3+ years of experience. Have a Laravel project, business
-              system or existing application that needs development? Let's discuss your project.</p>
-            <div class="contact-actions"><a class="btn btn-light btn-lg" href="https://wa.me/923272000339"
-                target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> WhatsApp Me</a><a
-                class="btn btn-outline-light btn-lg" href="mailto:alifarooka80@gmail.com"><i class="bi bi-envelope"></i>
-                Email Me</a><a class="btn btn-outline-light btn-lg"
-                href="https://www.linkedin.com/in/muhammadsaialifarooka/" target="_blank" rel="noopener noreferrer"><i
-                  class="bi bi-linkedin"></i> LinkedIn</a><a class="btn btn-outline-light btn-lg"
-                href="https://github.com/saifdevelpor" target="_blank" rel="noopener noreferrer"><i
-                  class="bi bi-github"></i> GitHub</a></div>
-            <div class="contact-details"><span><i class="bi bi-geo-alt"></i> Sargodha, Pakistan</span><a
-                href="tel:03272000339">03272000339</a><a href="mailto:alifarooka80@gmail.com">alifarooka80@gmail.com</a>
+
+  <section class="contact-workspace" id="contact" aria-label="Contact options and project inquiry">
+      <div class="contact-workspace-grid">
+        <div class="contact-channels">
+          <p class="contact-section-label"><span></span> Direct channels</p>
+          <h2>Not big on <span>forms?</span></h2>
+          <p class="contact-channel-intro">Reach out directly via phone, email, or WhatsApp, whichever is fastest for you.</p>
+          <div class="contact-channel-list">
+            <div class="contact-channel-card">
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <div><small>Email me</small><a href="mailto:alifarooka80@gmail.com">alifarooka80@gmail.com</a><span>Send a brief or project details</span></div>
+              <button type="button" class="contact-copy-button" data-copy="alifarooka80@gmail.com" aria-label="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button>
+            </div>
+            <div class="contact-channel-card">
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <div><small>Call me</small><a href="tel:03272000339">03272000339</a><span>Direct phone line</span></div>
+              <button type="button" class="contact-copy-button" data-copy="03272000339" aria-label="Copy phone number"><i class="bi bi-copy" aria-hidden="true"></i></button>
+            </div>
+            <div class="contact-channel-card contact-whatsapp">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              <div><small>WhatsApp</small><a href="https://wa.me/923272000339" target="_blank" rel="noopener noreferrer">03272000339</a><span>Quick chat on WhatsApp</span></div>
+              <a class="contact-copy-button" href="https://wa.me/923272000339" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             </div>
           </div>
-          <form class="contact-form" id="contactForm"><label for="contactName">Your name</label><input id="contactName"
-              name="name" autocomplete="name" required><label for="contactEmail">Email address</label><input
-              id="contactEmail" name="email" type="email" autocomplete="email" required><label
-              for="contactMessage">Project details</label><textarea id="contactMessage" name="message" rows="5"
-              required></textarea><button type="submit" class="btn btn-light">Send message on WhatsApp <i
-                class="bi bi-arrow-up-right"></i></button></form>
+          <p id="copyStatus" class="contact-copy-status" role="status"></p>
+          <div class="contact-next">
+            <h3>What happens next</h3>
+            <ol>
+              <li><span>01</span> Share your project goals and the help you need.</li>
+              <li><span>02</span> We'll discuss the requirements and possible approach.</li>
+              <li><span>03</span> Agree on scope and next steps together.</li>
+            </ol>
+          </div>
         </div>
+        <form class="contact-inquiry" id="contact-form">
+          <fieldset class="contact-interests">
+            <legend>I'm interested in... <span class="contact-interest-count" id="interestCount" aria-live="polite">1 selected</span></legend>
+            <div class="contact-interest-options">
+              <label><input type="checkbox" name="interest" value="Web Development" checked><span>Web Development</span></label>
+              <label><input type="checkbox" name="interest" value="Laravel Development"><span>Laravel Development</span></label>
+              <label><input type="checkbox" name="interest" value="Admin Dashboards"><span>Admin Dashboards</span></label>
+              <label><input type="checkbox" name="interest" value="REST APIs"><span>REST APIs</span></label>
+              <label><input type="checkbox" name="interest" value="E-Commerce"><span>E-Commerce</span></label>
+              <label><input type="checkbox" name="interest" value="WordPress"><span>WordPress</span></label>
+              <label><input type="checkbox" name="interest" value="App Development"><span>App Development</span></label>
+              <label><input type="checkbox" name="interest" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
+          <h2>My contact info</h2>
+          <div class="contact-fields">
+            <label>First name <b>*</b><input name="firstName" autocomplete="given-name" required></label>
+            <label>Last name <b>*</b><input name="lastName" autocomplete="family-name" required></label>
+            <label>Email <b>*</b><input name="email" type="email" autocomplete="email" required></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+            <label>Business name<input name="business" autocomplete="organization"></label>
+            <label>Website URL<input name="website" type="url" placeholder="https://" autocomplete="url"></label>
+            <label class="contact-message">Your message <b>*</b><span class="contact-count" id="messageCount">0 / 1000</span>
+              <textarea name="message" rows="5" maxlength="1000" required aria-describedby="messageCount"></textarea>
+            </label>
+          </div>
+          <div class="contact-submit">
+            <p>Your details will be included in a WhatsApp message for you to review and send.</p>
+            <button type="submit" disabled><i class="bi bi-send" aria-hidden="true"></i> Continue to WhatsApp</button>
+            <noscript><p>JavaScript is required to prepare the WhatsApp message. You can also use the direct contact links.</p></noscript>
+          </div>
+        </form>
       </div>
     </section>
   </main>
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div><a class="footer-name" href="#home">M Saif Ali</a>
-        <p>PHP Laravel Developer · 3+ Years Experience</p>
-        <p class="footer-note">Building practical, scalable and business-focused web applications.</p>
+  <section class="portfolio-contact" aria-labelledby="footer-contact-title">
+    <div class="portfolio-footer-wrap portfolio-contact-grid">
+      <div>
+        <h2 id="footer-contact-title">Ready to build something remarkable?</h2>
+        <a class="portfolio-contact-button" href="#contact-form">Start a conversation <span aria-hidden="true">&#8599;</span></a>
       </div>
-      <div class="footer-social"><a href="https://www.linkedin.com/in/muhammadsaialifarooka/" aria-label="LinkedIn"><i
-            class="bi bi-linkedin"></i></a><a href="https://github.com/saifdevelpor" aria-label="GitHub"><i
-            class="bi bi-github"></i></a><a href="https://wa.me/923272000339" aria-label="WhatsApp"><i
-            class="bi bi-whatsapp"></i></a><a href="mailto:alifarooka80@gmail.com" aria-label="Email"><i
-            class="bi bi-envelope"></i></a><a href="https://www.facebook.com/profile.php?id=61590748463765"
-          aria-label="Facebook"><i class="bi bi-facebook"></i></a><a
-          href="https://www.tiktok.com/@saiffarookadevelor?_t=ZS-8yU4fV7XwYc&amp;_r=1" aria-label="TikTok"><i
-            class="bi bi-tiktok"></i></a></div>
-      <div class="copyright">© <span id="currentYear">2026</span> M Saif Ali. All rights reserved.</div>
+      <div class="portfolio-monogram" aria-hidden="true"><span>SA</span></div>
     </div>
-
-</footer>
+  </section>
+  <footer class="portfolio-footer">
+    <div class="portfolio-footer-wrap">
+      <div class="portfolio-footer-grid">
+        <div>
+          <nav class="portfolio-footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          </nav>
+          <div class="portfolio-footer-social"><a href="https://www.linkedin.com/in/muhammadsaialifarooka/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a href="https://github.com/saifdevelpor" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i></a>
+          <a href="https://wa.me/923272000339" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61590748463765" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a href="https://www.tiktok.com/@saiffarookadevelor?_t=ZS-8yU4fV7XwYc&amp;_r=1" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="bi bi-tiktok" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="portfolio-footer-brand">
+          <a class="portfolio-footer-identity" href="#home"><span class="portfolio-footer-mark">SA</span> M Saif Ali</a>
+          <p class="portfolio-footer-description">PHP Laravel Developer building practical, scalable and business-focused web applications.</p>
+          <div class="portfolio-footer-direct">
+            <span>DIRECT CONTACT</span>
+            <a href="mailto:alifarooka80@gmail.com">alifarooka80@gmail.com</a>
+            <a href="tel:03272000339">03272000339</a>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-footer-bottom">&copy; <span id="currentYear">2026</span> M Saif Ali. All rights reserved.</div>
+    </div>
+  </footer>
   <div class="modal fade media-preview-modal" id="appScreenshotModal" tabindex="-1"
     aria-label="M Saif Ali Portfolio App screenshot" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -798,6 +899,8 @@
   <script src="js/experience.js" defer></script>
   <script src="js/case-study-data.js" defer></script>
   <script src="js/featured-projects.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/reviews.js" defer></script>
 </body>
 
 </html>
