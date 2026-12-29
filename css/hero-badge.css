@@ -83,7 +83,16 @@
   align-items: center;
   isolation: isolate;
   perspective: 1100px;
+  transform-origin: 50% 0;
+  animation: badge-idle-sway 5s ease-in-out -1.5s infinite alternate;
 }
+
+/* Move the strap and card together around the top attachment point. */
+@keyframes badge-idle-sway {
+  from { rotate: -1.6deg; }
+  to { rotate: 1.6deg; }
+}
+.hero .hero-visual.is-interacting { animation-play-state: paused; }
 .badge-lanyard {
   position: relative;
   width: 15px;
@@ -278,6 +287,7 @@
   .badge-role strong { font-size: .78rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero .hero-visual { animation: none; }
   .profile-badge, .badge-turn { transition: none; }
   .hero-name-outline .outline-name { transform: none; }
   .hero-skills.is-ready .hero-skills-track { animation: none; }

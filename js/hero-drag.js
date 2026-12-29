@@ -53,6 +53,7 @@
   badge.addEventListener('pointerdown', event => {
     const toggle = event.target.closest('.badge-toggle');
     if (!toggle || !event.isPrimary || event.button !== 0) return;
+    visual.classList.add('is-interacting');
     suppressClick = false;
     const cardRect = badge.getBoundingClientRect();
     const heroRect = hero.getBoundingClientRect();
@@ -86,6 +87,7 @@
     if (!drag || event.pointerId !== drag.id) return;
     suppressClick = drag.moved;
     drag = null;
+    visual.classList.remove('is-interacting');
     badge.classList.remove('is-dragging');
     targetX = targetY = 0;
     if (reducedMotion.matches) {

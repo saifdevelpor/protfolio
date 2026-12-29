@@ -28,6 +28,6 @@
     try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch {}
   });
   window.addEventListener('storage', (event) => {
-    if (event.key === 'portfolio-theme') applyTheme(event.newValue);
+    if (event.key === 'portfolio-theme') applyTheme(event.newValue === 'light' ? 'light' : 'dark');
   });
 })();

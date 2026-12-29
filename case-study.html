@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#0B1120">
   <script>
     try {
-      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
-    } catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+    } catch { document.documentElement.dataset.theme = 'dark'; }
     document.documentElement.dataset.bsTheme = document.documentElement.dataset.theme;
   </script>
   <title>Project Case Study | M Saif Ali</title>
@@ -107,7 +107,8 @@
       </div>
       <div class="cs-copyright">© <span id="studyYear">2026</span> M Saif Ali. All rights reserved.</div>
     </div>
-  </footer>
+
+</footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/case-study-data.js" defer></script>
   <script src="js/case-study.js" defer></script>

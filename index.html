@@ -4,11 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#0B1120">
   <script>
     try {
-      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
-    } catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+    } catch { document.documentElement.dataset.theme = 'dark'; }
     document.documentElement.dataset.bsTheme = document.documentElement.dataset.theme;
   </script>
   <title>M Saif Ali | PHP Laravel Developer</title>
@@ -34,7 +34,6 @@
   <meta name="twitter:description" content="PHP Laravel Developer specializing in modern web applications.">
 
   <!-- Theme -->
-  <meta name="theme-color" content="#ffffff">
   <meta name="description"
     content="Portfolio of M Saif Ali, a PHP Laravel Developer specializing in Laravel, PHP, MySQL, REST APIs, business applications, dashboards and e-commerce solutions.">
   <meta property="og:type" content="website">
@@ -51,6 +50,7 @@
   <link href="css/style.css" rel="stylesheet">
   <link href="css/hero-badge.css" rel="stylesheet">
   <link href="css/theme.css" rel="stylesheet">
+  <link href="css/experience.css" rel="stylesheet">
   <meta name="google-site-verification" content="XqD8sAEmWRzPpBpyvgLyiB8pDbKX5elIKvtiN-qdGoI" />
   <script type="application/ld+json">
 {
@@ -322,61 +322,105 @@
       </div>
     </section>
 
-    <section class="section section-dark" id="experience">
+    <section class="section experience-showcase" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <div class="section-heading">
-          <p class="kicker">THE JOURNEY SO FAR</p>
-          <h2>Experience &amp;<br><span>education.</span></h2>
+        <div class="experience-heading">
+          <div class="experience-year" aria-hidden="true">2023
+            <svg viewBox="0 0 80 60"><path d="M4 30h65M48 9l22 21-22 21"/></svg>
+          </div>
+          <p class="experience-kicker">(04) EXPERIENCE</p>
+          <h2 id="experience-title">The track record.</h2>
+          <div class="experience-stats" aria-label="Experience summary">
+            <div class="experience-stat"><strong>5</strong><span>Companies</span></div>
+            <div class="experience-stat"><strong>6</strong><span>Roles</span></div>
+            <div class="experience-stat"><strong>Frontend</strong><span>Right now</span></div>
+          </div>
         </div>
-        <div class="journey-grid">
+        <div class="experience-interactive">
           <div>
-            <h3 class="column-title">Professional experience</h3>
-            <div class="timeline">
-              <article class="timeline-item"><span class="timeline-dot"></span>
-                <div class="timeline-date">NOV 2026 — PRESENT</div>
-                <h4>Frontend Engineer</h4>
-                <p class="timeline-company">WebOptics</p>
-                <p class="timeline-copy">Working as a Frontend Engineer, contributing to web application development.
-                </p>
-              </article>
-              <article class="timeline-item"><span class="timeline-dot"></span>
-                <div class="timeline-date">JUL 2026 — OCT 2026</div>
-                <h4>App Development Training</h4>
-                <p class="timeline-company">ExlonTech</p>
-                <p class="timeline-copy">Completed app development training at ExlonTech.</p>
-              </article>
-              <article class="timeline-item"><span class="timeline-dot"></span>
-                <div class="timeline-date">AUG 2025 — JUN 2026</div>
-                <h4>PHP Laravel Developer</h4>
-                <p class="timeline-company">WebCrazier IT Solutions LLC</p>
-                <p class="timeline-copy">Developed Laravel-based web applications and business systems in a professional
-                  team environment.</p>
-              </article>
-              <article class="timeline-item"><span class="timeline-dot"></span>
-                <div class="timeline-date">SEP 2024 — AUG 2025</div>
-                <h4>PHP Laravel Developer / Internship</h4>
-                <p class="timeline-company">ExlonTech</p>
-                <p class="timeline-copy">Gained practical experience with Laravel development, backend workflows and
-                  production project work.</p>
-              </article>
-              <article class="timeline-item"><span class="timeline-dot"></span>
-                <div class="timeline-date">MAR 2024 — SEP 2024</div>
-                <h4>PHP Laravel Training / Internship</h4>
-                <p class="timeline-company">Pak Freelance</p>
-                <p class="timeline-copy">Developed foundational PHP and Laravel skills through structured training and
-                  practical work.</p>
-              </article>
-              <article class="timeline-item"><span class="timeline-dot"></span>
-                <div class="timeline-date">JUN 2023 — JAN 2024</div>
-                <h4>Web Development Training</h4>
-                <p class="timeline-company">Bytes IT Center</p>
-                <p class="timeline-copy">Learned core web technologies and responsive website development.</p>
-              </article>
+            <div class="experience-tabs" role="tablist" aria-label="Professional experience" aria-orientation="vertical">
+              <button class="experience-tab" type="button" role="tab" id="experience-tab-0" aria-controls="experience-panel" aria-selected="true" tabindex="0">
+                <span class="experience-date">NOV 2026 &mdash; PRESENT</span>
+                <span class="experience-role">Frontend Engineer</span>
+                <span class="experience-company">WebOptics</span>
+              </button>
+              <button class="experience-tab" type="button" role="tab" id="experience-tab-1" aria-controls="experience-panel" aria-selected="false" tabindex="-1">
+                <span class="experience-date">JUL 2026 &mdash; OCT 2026</span>
+                <span class="experience-role">App Development Training</span>
+                <span class="experience-company">ExlonTech</span>
+              </button>
+              <button class="experience-tab" type="button" role="tab" id="experience-tab-2" aria-controls="experience-panel" aria-selected="false" tabindex="-1">
+                <span class="experience-date">AUG 2025 &mdash; JUN 2026</span>
+                <span class="experience-role">PHP Laravel Developer</span>
+                <span class="experience-company">WebCrazier IT Solutions LLC</span>
+              </button>
+              <button class="experience-tab" type="button" role="tab" id="experience-tab-3" aria-controls="experience-panel" aria-selected="false" tabindex="-1">
+                <span class="experience-date">SEP 2024 &mdash; AUG 2025</span>
+                <span class="experience-role">PHP Laravel Developer / Internship</span>
+                <span class="experience-company">ExlonTech</span>
+              </button>
+              <button class="experience-tab" type="button" role="tab" id="experience-tab-4" aria-controls="experience-panel" aria-selected="false" tabindex="-1">
+                <span class="experience-date">MAR 2024 &mdash; SEP 2024</span>
+                <span class="experience-role">PHP Laravel Training / Internship</span>
+                <span class="experience-company">Pak Freelance</span>
+              </button>
+              <button class="experience-tab" type="button" role="tab" id="experience-tab-5" aria-controls="experience-panel" aria-selected="false" tabindex="-1">
+                <span class="experience-date">JUN 2023 &mdash; JAN 2024</span>
+                <span class="experience-role">Web Development Training</span>
+                <span class="experience-company">Bytes IT Center</span>
+              </button>
+            </div>
+            <div class="experience-hint"><span>Click a role &middot; Auto-play pauses on hover</span>
+              <button class="experience-play" type="button" hidden>Pause autoplay</button>
             </div>
           </div>
-          <div>
-            <h3 class="column-title">Education</h3>
-            <div class="education-list">
+          <div class="experience-panel" id="experience-panel" role="tabpanel" aria-labelledby="experience-tab-0" tabindex="0">
+            <div class="experience-panel-top">
+              <span class="experience-avatar" aria-hidden="true">W</span>
+              <div><div class="experience-detail-label">Company</div><div class="experience-detail-company">WebOptics</div></div>
+              <span class="experience-pill">NOV 2026 &mdash; PRESENT</span>
+            </div>
+            <h3>Frontend Engineer</h3>
+            <ul class="experience-points"><li>Contributing to web application development as a Frontend Engineer.</li><li>Working on WordPress website development and customization at WebOptics.</li></ul>
+            <div class="experience-chips"><span class="experience-chip">Frontend engineering</span><span class="experience-chip">Web application development</span></div>
+          </div>
+        </div>
+          <template id="experience-detail-0">
+            <span class="experience-avatar">W</span>
+            <ul class="experience-points"><li>Contributing to web application development as a Frontend Engineer.</li><li>Working on WordPress website development and customization at WebOptics.</li></ul>
+            <div class="experience-chips"><span class="experience-chip">Frontend engineering</span><span class="experience-chip">Web application development</span></div>
+          </template>
+          <template id="experience-detail-1">
+            <span class="experience-avatar">E</span>
+            <ul class="experience-points"><li>Completed app development training at ExlonTech.</li><li>Built app development skills with Dart and Flutter.</li></ul>
+            <div class="experience-chips"><span class="experience-chip">App development</span><span class="experience-chip">Practical training</span></div>
+          </template>
+          <template id="experience-detail-2">
+            <span class="experience-avatar">W</span>
+            <ul class="experience-points"><li>Developed Laravel-based web applications and business systems.</li><li>Worked in a professional team environment.</li></ul>
+            <div class="experience-chips"><span class="experience-chip">PHP</span><span class="experience-chip">Laravel</span><span class="experience-chip">Web applications</span></div>
+          </template>
+          <template id="experience-detail-3">
+            <span class="experience-avatar">E</span>
+            <ul class="experience-points"><li>Gained practical experience with Laravel development and backend workflows.</li><li>Contributed to production project work.</li></ul>
+            <div class="experience-chips"><span class="experience-chip">PHP</span><span class="experience-chip">Laravel</span><span class="experience-chip">Backend workflows</span></div>
+          </template>
+          <template id="experience-detail-4">
+            <span class="experience-avatar">P</span>
+            <ul class="experience-points"><li>Developed foundational PHP and Laravel skills.</li><li>Completed structured training and practical work.</li></ul>
+            <div class="experience-chips"><span class="experience-chip">PHP</span><span class="experience-chip">Laravel</span><span class="experience-chip">Training</span></div>
+          </template>
+          <template id="experience-detail-5">
+            <span class="experience-avatar">B</span>
+            <ul class="experience-points"><li>Learned core web technologies.</li><li>Practiced responsive website development.</li></ul>
+            <div class="experience-chips"><span class="experience-chip">Web technologies</span><span class="experience-chip">Responsive design</span></div>
+          </template>
+        <noscript><div class="experience-education"><h3>Role details</h3>
+          <ul><li><strong>Frontend Engineer &mdash; WebOptics</strong><br>Working as a Frontend Engineer, contributing to web application development.</li><li><strong>App Development Training &mdash; ExlonTech</strong><br>Completed app development training at ExlonTech.</li><li><strong>PHP Laravel Developer &mdash; WebCrazier IT Solutions LLC</strong><br>Developed Laravel-based web applications and business systems in a professional team environment.</li><li><strong>PHP Laravel Developer / Internship &mdash; ExlonTech</strong><br>Gained practical experience with Laravel development, backend workflows and production project work.</li><li><strong>PHP Laravel Training / Internship &mdash; Pak Freelance</strong><br>Developed foundational PHP and Laravel skills through structured training and practical work.</li><li><strong>Web Development Training &mdash; Bytes IT Center</strong><br>Learned core web technologies and responsive website development.</li></ul>
+        </div></noscript>
+        <div class="experience-education">
+          <h3>Education</h3>
+          <div class="education-list">
               <article><span class="education-icon"><i class="bi bi-mortarboard"></i></span>
                 <div>
                   <h4>BS Information Technology</h4>
@@ -396,7 +440,6 @@
                 </div>
               </article>
             </div>
-          </div>
         </div>
       </div>
     </section>
@@ -794,7 +837,8 @@
             class="bi bi-tiktok"></i></a></div>
       <div class="copyright">© <span id="currentYear">2026</span> M Saif Ali. All rights reserved.</div>
     </div>
-  </footer>
+
+</footer>
   <div class="modal fade media-preview-modal" id="appScreenshotModal" tabindex="-1"
     aria-label="M Saif Ali Portfolio App screenshot" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -843,6 +887,7 @@
   <script src="js/hero-name.js" defer></script>
   <script src="js/hero-skills.js" defer></script>
   <script src="js/theme.js" defer></script>
+  <script src="js/experience.js" defer></script>
 </body>
 
 </html>
