@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saifprotfolio.netlify.app/sitemap.xml
+Sitemap: https://saifdevportfolio.pages.dev/sitemap.xml
