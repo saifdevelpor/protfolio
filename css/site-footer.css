@@ -39,8 +39,26 @@
 .portfolio-footer-bottom { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--footer-line); }
 .portfolio-contact a:focus-visible, .portfolio-footer a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 4px; }
 @media (max-width: 767.98px) {
-  .portfolio-footer-wrap { width: calc(100% - 2rem); }
+  .portfolio-footer-wrap {
+    width: calc(100% - 2.5rem);
+    margin-inline: auto;
+  }
   .portfolio-contact-grid, .portfolio-footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
-  .portfolio-monogram { width: min(100%, 230px); justify-self: start; }
-  .portfolio-footer-brand { border-left: 0; border-top: 1px solid var(--footer-line); padding: 1.5rem 0 0; }
+  .portfolio-contact-grid, .portfolio-footer { text-align: center; }
+  .portfolio-contact h2 { max-width: 15ch; margin-inline: auto; }
+  .portfolio-monogram { width: min(100%, 230px); justify-self: center; }
+  .portfolio-footer-nav {
+    width: min(100%, 360px);
+    margin-inline: auto;
+    justify-items: center;
+    gap: .9rem 1rem;
+  }
+  .portfolio-footer-social { justify-content: center; }
+  .portfolio-footer-brand {
+    border-left: 0;
+    border-top: 1px solid var(--footer-line);
+    padding: 1.5rem 0 0;
+  }
+  .portfolio-footer-description { margin-inline: auto; }
+  .portfolio-footer-direct { justify-items: center; }
 }

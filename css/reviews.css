@@ -106,6 +106,7 @@
 .review-flip-name { display: block; margin-top: .4rem; font-size: 1.65rem; font-weight: 750; line-height: 1.15; }
 .review-flip-role { display: block; margin-top: .35rem; font-size: .95rem; color: var(--review-muted); }
 .review-flip-hint { display: block; margin-top: 1.2rem; letter-spacing: .08em; }
+.review-hint-mobile { display: none; }
 .review-flip-stars { color: var(--review-muted); letter-spacing: .16em; font-size: 1rem; }
 .review-flip-quote { font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 550; line-height: 1.55; }
 .review-flip-back .review-flip-name { font-size: 1.1rem; margin-top: .2rem; }
@@ -119,11 +120,18 @@
 }
 
 @media (max-width: 680px) {
+  .review-hint-desktop { display: none; }
+  .review-hint-mobile { display: inline; }
   .reviews-section .reviews-grid { grid-template-columns: 1fr; gap: 1rem; padding: .5rem 0 0; }
   .review-flip:nth-child(n) { margin-top: 0; }
   .review-flip-inner { min-height: 245px; }
   .review-flip-face { padding: 1.5rem; }
   .review-flip-name { font-size: 1.5rem; }
+}
+
+@media (hover: none) {
+  .review-hint-desktop { display: none; }
+  .review-hint-mobile { display: inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {
