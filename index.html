@@ -51,6 +51,7 @@
   <link href="css/hero-badge.css" rel="stylesheet">
   <link href="css/theme.css" rel="stylesheet">
   <link href="css/experience.css" rel="stylesheet">
+  <link href="css/featured-projects.css" rel="stylesheet">
   <meta name="google-site-verification" content="XqD8sAEmWRzPpBpyvgLyiB8pDbKX5elIKvtiN-qdGoI" />
   <script type="application/ld+json">
 {
@@ -469,192 +470,99 @@
     </section>
 
     <!-- Projects -->
-    <section class="section-py scroll-reveal mb-5" id="projects">
+    <section class="featured-projects" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-header text-center mb-5 reveal-up">
-          <h2 class="section-title fw-bold">Projects</h2>
-          <div class="section-underline mx-auto"></div>
-          <p class="section-subtitle text-muted mt-3">A selection of my work</p>
-        </div>
-
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4 reveal-up" data-delay="0">
-          <button type="button" class="btn btn-filter active" data-filter="all">All</button>
-          <button type="button" class="btn btn-filter" data-filter="laravel">Laravel</button>
-          <button type="button" class="btn btn-filter" data-filter="business">Business Websites</button>
-          <button type="button" class="btn btn-filter" data-filter="pos">Point of Sale (POS)</button>
-          <button type="button" class="btn btn-filter" data-filter="shopify">Shopify Store</button>
-        </div>
-
-        <div class="row g-4" id="projectGrid">
-
-          <!-- Project 1 -->
-          <div class="col-md-6 col-lg-4 reveal-up project-item" data-delay="0" data-category="laravel">
-            <div class="project-card card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
-              <div class="project-img-placeholder project-browser card-img-top">
-                <div class="browser-bar"><span></span><span></span><span></span></div>
-                <img src="attendance.png" alt="Attendance Management System" class="img-fluid project-image"
-                  data-image="attendance.png" />
-              </div>
-
-              <div class="card-body p-4">
-                <h5 class="card-title fw-semibold"><a class="case-study-link"
-                    href="case-study.html?project=attendance">Attendance Management System</a></h5>
-                <p class="card-text text-muted small mb-0">
-                  Laravel-based system for employee/student attendance with login, records, reporting, and admin
-                  dashboard.
-                </p>
-              </div>
-
-              <div class="project-card-actions px-4 pb-4">
-                <a href="https://webcrazier.com/" target="_blank" class="btn btn-sm btn-primary rounded-pill">
-                  <i class="bi bi-box-arrow-up-right me-1"></i>Live
-                </a>
-                <a class="btn btn-sm btn-outline-primary rounded-pill" href="case-study.html?project=attendance">Case
-                  study</a>
-              </div>
+        <header class="featured-heading">
+          <p class="featured-eyebrow">Selected work</p>
+          <h2 id="projects-title">Featured <span>projects</span></h2>
+          <p>A selection of web applications and business platforms I've built.</p>
+          <details class="featured-filters">
+            <summary><i class="bi bi-sliders" aria-hidden="true"></i> Filter</summary>
+            <div class="featured-filter-options" aria-label="Filter projects">
+              <button type="button" class="btn-filter active" data-filter="all">All</button>
+              <button type="button" class="btn-filter" data-filter="laravel">Laravel</button>
+              <button type="button" class="btn-filter" data-filter="business">Business Websites</button>
+              <button type="button" class="btn-filter" data-filter="pos">Point of Sale</button>
+              <button type="button" class="btn-filter" data-filter="shopify">Shopify Store</button>
             </div>
-          </div>
-
-          <!-- Project 4 -->
-          <div class="col-md-6 col-lg-4 reveal-up project-item" data-delay="3" data-category="business">
-            <div class="project-card card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
-              <div class="project-img-placeholder project-browser card-img-top">
-                <div class="browser-bar"><span></span><span></span><span></span></div>
-                <img src="mergersale.png" alt="MergerSales Business Listing" class="img-fluid project-image"
-                  data-image="mergersale.png" />
-              </div>
-
-              <div class="card-body p-4">
-                <h5 class="card-title fw-semibold"><a class="case-study-link"
-                    href="case-study.html?project=mergersales">MergerSales Business Listing</a></h5>
-                <p class="card-text text-muted small mb-0">
-                  Business listing site for sales or partnerships with listing management and contact system.
-                </p>
-              </div>
-
-              <div class="project-card-actions px-4 pb-4">
-                <a href="http://mergersales.com/" target="_blank" class="btn btn-sm btn-primary rounded-pill">
-                  <i class="bi bi-box-arrow-up-right me-1"></i>Live
-                </a>
-                <a class="btn btn-sm btn-outline-primary rounded-pill" href="case-study.html?project=mergersales">Case
-                  study</a>
-              </div>
+          </details>
+        </header>
+        <div class="featured-layout" id="projectGrid">
+          <div class="featured-sticky" aria-hidden="true"></div>
+          <div class="featured-list">
+          <article class="project-item featured-item" data-category="laravel" style="--project-tone: #507354">
+            <div class="project-caption">
+              <p class="featured-meta"><span class="featured-number">01</span><span class="featured-category">Laravel</span></p>
+              <h3 class="featured-title">Attendance Management System</h3>
+              <p class="featured-copy">Laravel-based system for employee/student attendance with login, records, reporting, and admin dashboard.</p>
+              <div class="featured-actions"><a class="featured-case" href="case-study.html?project=attendance">View case study <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="featured-live" href="https://webcrazier.com/" target="_blank" rel="noopener noreferrer">Live site <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
             </div>
-          </div>
-
-
-
-          <!-- Project 13 -->
-          <div class="col-md-6 col-lg-4 reveal-up project-item" data-delay="3" data-category="shopify">
-            <div class="project-card card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
-              <div class="project-img-placeholder project-browser card-img-top">
-                <div class="browser-bar"><span></span><span></span><span></span></div>
-                <img src="shopify.png" alt="HandCrafted Store" class="img-fluid project-image"
-                  data-image="shopify.png" />
-              </div>
-
-              <div class="card-body p-4">
-                <h5 class="card-title fw-semibold"><a class="case-study-link"
-                    href="case-study.html?project=shopify">HandCrafted Store</a></h5>
-                <p class="card-text text-muted small mb-0">
-                  Handcrafted Store is a modern and fully responsive Shopify e-commerce website designed with a clean,
-                  elegant, and user-friendly interface.
-                </p>
-              </div>
-
-              <div class="project-card-actions px-4 pb-4">
-                <a href="https://handcraftedstore-store.myshopify.com/" target="_blank"
-                  class="btn btn-sm btn-primary rounded-pill">
-                  <i class="bi bi-box-arrow-up-right me-1"></i>Live
-                </a>
-                <a class="btn btn-sm btn-outline-primary rounded-pill" href="case-study.html?project=shopify">Case
-                  study</a>
-              </div>
+            <a class="featured-art" href="case-study.html?project=attendance" aria-label="View Attendance Management System case study">
+              <span class="project-device project-device-desktop" aria-hidden="true"><img src="attendance.png" alt="" loading="lazy"></span>
+              <span class="featured-cursor" aria-hidden="true">View project <i class="bi bi-arrow-up-right"></i></span>
+            </a>
+          </article>
+          <article class="project-item featured-item" data-category="business" style="--project-tone: #b77b36">
+            <div class="project-caption">
+              <p class="featured-meta"><span class="featured-number">02</span><span class="featured-category">Business Website</span></p>
+              <h3 class="featured-title">MergerSales Business Listing</h3>
+              <p class="featured-copy">Business listing site for sales or partnerships with listing management and contact system.</p>
+              <div class="featured-actions"><a class="featured-case" href="case-study.html?project=mergersales">View case study <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="featured-live" href="http://mergersales.com/" target="_blank" rel="noopener noreferrer">Live site <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
             </div>
-          </div>
-
-          <!-- Project 14 -->
-          <div class="col-md-6 col-lg-4 reveal-up project-item" data-delay="3" data-category="laravel">
-            <div class="project-card card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
-              <div class="project-img-placeholder project-browser card-img-top">
-                <div class="browser-bar"><span></span><span></span><span></span></div>
-                <img src="Al-Suffha.png" alt="Al Suffha Online Quran Academy" class="img-fluid project-image"
-                  data-image="Al-Suffha.png" />
-              </div>
-
-              <div class="card-body p-4">
-                <h5 class="card-title fw-semibold"><a class="case-study-link" href="case-study.html?project=AlSuffha">Al
-                    Suffha Online Quran Academy</a></h5>
-                <p class="card-text text-muted small mb-0">
-                  Al Suffha Online Quran Academy is a modern and fully responsive online Quran learning platform
-                  designed
-                  with a clean, professional, and user-friendly interface for students of all ages.
-
-                </p>
-              </div>
-
-              <div class="project-card-actions px-4 pb-4">
-                <a href="https://alsuffhaquranacedmy.netlify.app/" target="_blank"
-                  class="btn btn-sm btn-primary rounded-pill">
-                  <i class="bi bi-box-arrow-up-right me-1"></i>Live
-                </a>
-                <a class="btn btn-sm btn-outline-primary rounded-pill" href="case-study.html?project=AlSuffha">Case
-                  study</a>
-              </div>
+            <a class="featured-art" href="case-study.html?project=mergersales" aria-label="View MergerSales Business Listing case study">
+              <span class="project-device project-device-desktop" aria-hidden="true"><img src="mergersale.png" alt="" loading="lazy"></span>
+              <span class="featured-cursor" aria-hidden="true">View project <i class="bi bi-arrow-up-right"></i></span>
+            </a>
+          </article>
+          <article class="project-item featured-item" data-category="shopify" style="--project-tone: #a44d69">
+            <div class="project-caption">
+              <p class="featured-meta"><span class="featured-number">03</span><span class="featured-category">Shopify Store</span></p>
+              <h3 class="featured-title">HandCrafted Store</h3>
+              <p class="featured-copy">Handcrafted Store is a modern and fully responsive Shopify e-commerce website designed with a clean, elegant, and user-friendly interface.</p>
+              <div class="featured-actions"><a class="featured-case" href="case-study.html?project=shopify">View case study <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="featured-live" href="https://handcraftedstore-store.myshopify.com/" target="_blank" rel="noopener noreferrer">Live site <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
             </div>
-          </div>
-
-          <!-- Project 15 -->
-          <div class="col-md-6 col-lg-4 reveal-up project-item" data-delay="3" data-category="shopify">
-            <div class="project-card card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
-              <div class="project-img-placeholder project-browser card-img-top">
-                <div class="browser-bar"><span></span><span></span><span></span></div>
-                <img src="sajjadstore.png" alt="Sajjad Store" class="img-fluid project-image"
-                  data-image="sajjadstore.png" />
-              </div>
-
-              <div class="card-body p-4">
-                <h5 class="card-title fw-semibold"><a class="case-study-link"
-                    href="case-study.html?project=sajjadstore">Sajjad Discount Mart</a></h5>
-                <p class="card-text text-muted small mb-0">
-                  Sajjad Discount Mart e-commerce store where users can browse products, view details, add items to
-                  cart,
-                  and place orders online.
-                </p>
-              </div>
-
-              <div class="project-card-actions px-4 pb-4">
-                <a href="https://sajjaddiscountmart.store/" target="_blank" class="btn btn-sm btn-primary rounded-pill">
-                  <i class="bi bi-box-arrow-up-right me-1"></i>Live
-                </a>
-                <a class="btn btn-sm btn-outline-primary rounded-pill" href="case-study.html?project=sajjadstore">Case
-                  study</a>
-              </div>
+            <a class="featured-art" href="case-study.html?project=shopify" aria-label="View HandCrafted Store case study">
+              <span class="project-device project-device-desktop" aria-hidden="true"><img src="shopify.png" alt="" loading="lazy"></span>
+              <span class="featured-cursor" aria-hidden="true">View project <i class="bi bi-arrow-up-right"></i></span>
+            </a>
+          </article>
+          <article class="project-item featured-item" data-category="laravel" style="--project-tone: #7352aa">
+            <div class="project-caption">
+              <p class="featured-meta"><span class="featured-number">04</span><span class="featured-category">Laravel</span></p>
+              <h3 class="featured-title">Al Suffha Online Quran Academy</h3>
+              <p class="featured-copy">Al Suffha Online Quran Academy is a modern and fully responsive online Quran learning platform designed with a clean, professional, and user-friendly interface for students of all ages.</p>
+              <div class="featured-actions"><a class="featured-case" href="case-study.html?project=AlSuffha">View case study <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="featured-live" href="https://alsuffhaquranacedmy.netlify.app/" target="_blank" rel="noopener noreferrer">Live site <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
             </div>
-          </div>
-
-          <!-- Project 16 -->
-          <div class="col-md-6 col-lg-4 reveal-up project-item" data-delay="3" data-category="pos">
-            <div class="project-card card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
-              <div class="project-img-placeholder project-browser card-img-top">
-                <div class="browser-bar"><span></span><span></span><span></span></div>
-                <img src="POS.png" alt="POS" class="img-fluid project-image" data-image="POS.png" />
-              </div>
-
-              <div class="card-body p-4">
-                <h5 class="card-title fw-semibold"><a class="case-study-link" href="case-study.html?project=pos">Point
-                    of Sale (POS)</a></h5>
-                <p class="card-text text-muted small mb-0">
-                  Point of Sale (POS) System is a Laravel-based business management application that helps manage
-                  products, categories, sales, users, and business operations through a modern and responsive dashboard.
-                  Built with Laravel, PHP, MySQL, Blade, Tailwind CSS, and JavaScript.
-                </p>
-              </div>
-              <div class="project-card-actions px-4 pb-4"><a class="btn btn-sm btn-outline-primary rounded-pill"
-                  href="case-study.html?project=pos">Case study</a></div>
+            <a class="featured-art" href="case-study.html?project=AlSuffha" aria-label="View Al Suffha Online Quran Academy case study">
+              <span class="project-device project-device-desktop" aria-hidden="true"><img src="Al-Suffha.png" alt="" loading="lazy"></span>
+              <span class="featured-cursor" aria-hidden="true">View project <i class="bi bi-arrow-up-right"></i></span>
+            </a>
+          </article>
+          <article class="project-item featured-item" data-category="shopify" style="--project-tone: #2785a1">
+            <div class="project-caption">
+              <p class="featured-meta"><span class="featured-number">05</span><span class="featured-category">Shopify Store</span></p>
+              <h3 class="featured-title">Sajjad Discount Mart</h3>
+              <p class="featured-copy">Sajjad Discount Mart e-commerce store where users can browse products, view details, add items to cart, and place orders online.</p>
+              <div class="featured-actions"><a class="featured-case" href="case-study.html?project=sajjadstore">View case study <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="featured-live" href="https://sajjaddiscountmart.store/" target="_blank" rel="noopener noreferrer">Live site <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
             </div>
+            <a class="featured-art" href="case-study.html?project=sajjadstore" aria-label="View Sajjad Discount Mart case study">
+              <span class="project-device project-device-desktop" aria-hidden="true"><img src="sajjadstore.png" alt="" loading="lazy"></span>
+              <span class="featured-cursor" aria-hidden="true">View project <i class="bi bi-arrow-up-right"></i></span>
+            </a>
+          </article>
+          <article class="project-item featured-item" data-category="pos" style="--project-tone: #526ca3">
+            <div class="project-caption">
+              <p class="featured-meta"><span class="featured-number">06</span><span class="featured-category">Point of Sale</span></p>
+              <h3 class="featured-title">Point of Sale (POS)</h3>
+              <p class="featured-copy">Point of Sale (POS) System is a Laravel-based business management application that helps manage products, categories, sales, users, and business operations through a modern and responsive dashboard. Built with Laravel, PHP, MySQL, Blade, Tailwind CSS, and JavaScript.</p>
+              <div class="featured-actions"><a class="featured-case" href="case-study.html?project=pos">View case study <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+            <a class="featured-art" href="case-study.html?project=pos" aria-label="View Point of Sale (POS) case study">
+              <span class="project-device project-device-desktop" aria-hidden="true"><img src="POS.png" alt="" loading="lazy"></span>
+              <span class="featured-cursor" aria-hidden="true">View project <i class="bi bi-arrow-up-right"></i></span>
+            </a>
+          </article>
           </div>
-
         </div>
       </div>
     </section>
@@ -888,6 +796,8 @@
   <script src="js/hero-skills.js" defer></script>
   <script src="js/theme.js" defer></script>
   <script src="js/experience.js" defer></script>
+  <script src="js/case-study-data.js" defer></script>
+  <script src="js/featured-projects.js" defer></script>
 </body>
 
 </html>
