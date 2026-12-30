@@ -379,3 +379,9 @@
     box-shadow: none;
   }
 }
+/* Keep skill and toolkit badges readable against the dark cards. */
+[data-theme="dark"] #skills .badges span {
+  color: #fff;
+  background: var(--bg-main);
+  border-color: var(--border);
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-announcement">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,9 +22,19 @@
   <link rel="stylesheet" href="css/case-study.css">
   <link rel="stylesheet" href="css/site-footer.css">
   <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/announcement.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="site-announcement" aria-label="Portfolio announcement">
+    <div class="announcement-content">
+      <span>PHP Laravel Developer · Available for new projects.</span>
+      <a href="index.html#about">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <button class="announcement-close" type="button" aria-label="Dismiss announcement">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+    </button>
+  </aside>
   <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
     <div class="container">
       <a class="navbar-brand" href="index.html#home" aria-label="M Saif Ali home"><span class="brand-mark">SA</span><span>M Saif
@@ -139,5 +149,6 @@
   <script src="js/case-study-data.js" defer></script>
   <script src="js/case-study.js" defer></script>
   <script src="js/theme.js" defer></script>
+  <script src="js/announcement.js" defer></script>
 </body>
 </html>
