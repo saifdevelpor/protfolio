@@ -28,19 +28,19 @@ window.caseStudies = {
     features: ["Business listings", "Sale and partnership listings", "Listing management", "Contact system"],
     technologies: ["Laravel", "PHP", "MySQL", "Bootstrap"]
   },
-  shopify: {
-    title: "HandCrafted Store",
-    client: "HandCrafted Store",
-    category: "Shopify storefront",
-    image: "shopify.png",
-    live: "https://handcraftedstore-store.myshopify.com/",
-    overview: "A responsive Shopify e-commerce storefront with product showcases, intuitive navigation and a streamlined purchasing experience.",
-    challenge: "The store needs to present handcrafted products clearly across desktop and mobile screens.",
-    solution: "The storefront uses a refined layout, accessible navigation and a responsive shopping experience.",
-    implementation: "Shopify and Liquid shape the storefront templates. Product presentation and navigation are adapted for smaller screens, with checkout integrated into the shopping flow.",
-    takeaways: "The storefront keeps products easy to explore while maintaining a consistent visual identity across devices.",
-    features: ["Product showcases", "Store navigation", "Checkout integration", "Mobile-responsive storefront"],
-    technologies: ["Shopify", "Liquid", "JavaScript", "Responsive design"]
+  safigraphics: {
+    title: "Safi Graphics",
+    client: "Safi Graphics",
+    category: "Creative portfolio",
+    image: "graphics_desinging.png",
+    live: "https://safigraphics.netlify.app/",
+    overview: "An Urdu-focused graphic design portfolio showcasing Islamic, wedding, Mehfil and social media post designs.",
+    challenge: "Present a varied collection of event designs in a clear, visually distinctive portfolio for Urdu-speaking visitors.",
+    solution: "The site pairs a bold purple and gold visual identity with selected designs, additional gallery items and a summary of available services.",
+    implementation: "The portfolio organizes its content into an Urdu hero, a featured design, a gallery, services, an about section and contact options. Visitors can use the contact area to start a WhatsApp conversation.",
+    takeaways: "The gallery and service descriptions help visitors explore the designer's work and find a direct way to request a custom post.",
+    features: ["Featured design showcase", "Islamic and event post gallery", "Services and about sections", "WhatsApp and email contact"],
+    technologies: ["Web design", "Urdu typography", "Portfolio", "Responsive design"]
   },
   AlSuffha: {
     title: "Al Suffha Online Quran Academy",
