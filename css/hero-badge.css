@@ -107,8 +107,8 @@
   left: 4px;
   width: 22px;
   height: var(--strap-length, 100%);
-  border: 1px solid color-mix(in srgb, var(--brand-deep) 18%, transparent);
-  border-radius: 4px 4px 2px 2px;
+  border-inline: 1px solid color-mix(in srgb, var(--brand-deep) 18%, transparent);
+  border-radius: 0;
   background: repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 3px),
     linear-gradient(90deg, var(--brand-hover), var(--brand-color) 18%, var(--brand-bright) 54%, var(--brand-color) 82%, var(--brand-hover));
   transform: rotate(var(--strap-angle, 0deg));
@@ -116,24 +116,30 @@
   box-shadow: 3px 4px 9px color-mix(in srgb, var(--brand-deep) 16%, transparent);
 }
 
-/* Folded fabric loop sits behind the badge and follows its strap angle. */
-.badge-ribbon-loop {
+/* Straight fabric strap hangs from the header. */
+.hero .hero-visual { animation: none; }
+.badge-lanyard::after {
+  content: "";
   position: absolute;
-  top: -5px;
-  left: 50%;
-  width: clamp(220px, 25vw, 330px);
-  height: auto;
-  overflow: visible;
-  transform: rotate(var(--strap-angle, 0deg));
-  transform-origin: 0 8px;
-  filter: drop-shadow(2px 6px 5px #0003);
+  left: 4px;
+  top: -100vh;
+  width: 22px;
+  height: 100vh;
+  border-inline: 1px solid color-mix(in srgb, var(--brand-deep) 18%, transparent);
+  background: repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, var(--brand-hover), var(--brand-color) 18%, var(--brand-bright) 54%, var(--brand-color) 82%, var(--brand-hover));
 }
-.badge-ribbon-loop .ribbon-dark { stop-color: var(--brand-hover); }
-.badge-ribbon-loop .ribbon-shadow { stop-color: var(--brand-deep); }
-.badge-ribbon-loop .ribbon-mid { stop-color: var(--brand-color); }
-.badge-ribbon-loop .ribbon-light { stop-color: var(--brand-light); }
-
 .hero .profile-badge { z-index: 1; }
+.hero .badge-clip {
+  top: -10px;
+  width: 35px;
+  height: 22px;
+  border: 1px solid #8997a4;
+  border-radius: 6px;
+  background: linear-gradient(#c5cbd0, #858d94);
+  box-shadow: 0 2px 4px #0004;
+}
+.profile-badge { z-index: 1; }
 
 .hero .badge-clip {
   top: -14px;
