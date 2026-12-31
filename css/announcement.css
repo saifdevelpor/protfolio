@@ -61,12 +61,10 @@
 html.has-announcement { scroll-padding-top: calc(88px + var(--announcement-height)); }
 html.has-announcement .navbar.fixed-top { top: var(--announcement-height); }
 html.has-announcement .cs-page-main { padding-top: calc(78px + var(--announcement-height)); }
-html.has-announcement .featured-heading { top: calc(72px + var(--announcement-height)); }
 
 @media (max-width: 767.98px) {
   :root { --announcement-height: 54px; }
   .announcement-content { font-size: .76rem; }
   html.has-announcement .hero { padding-top: calc(110px + var(--announcement-height)); }
   html.has-announcement .cs-page-main { padding-top: calc(70px + var(--announcement-height)); }
-  html.has-announcement .featured-heading { top: auto; }
 }

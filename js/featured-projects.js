@@ -3,163 +3,153 @@
   if (!section) return;
 
   const layout = section.querySelector('.featured-layout');
-  const sticky = section.querySelector('.featured-sticky');
-  const items = [...section.querySelectorAll('.featured-item')];
   const filters = section.querySelector('.featured-filters');
+  const items = [...section.querySelectorAll('.featured-item')];
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const preview = document.createElement('div');
+  preview.className = 'project-hover-preview';
+  preview.setAttribute('aria-hidden', 'true');
+  const image = document.createElement('img');
+  image.alt = '';
+  const laptop = document.createElement('div');
+  laptop.className = 'project-preview-laptop';
+  const screen = document.createElement('div');
+  screen.className = 'project-preview-screen';
+  screen.append(image);
+  laptop.append(screen);
+  preview.append(laptop);
+  document.body.append(preview);
+
   let active = null;
-  let pending = false;
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  let lastX = 0;
+  let tilt = -4;
+  let previewLeft = 12;
+  let previewCenter = 0;
 
-  // Reuse the case-study information so the preview stays in sync with its detail page.
-  function addProjectDetails(item) {
+  function configureImageScroll() {
+    if (!active || !image.naturalWidth || !image.naturalHeight) return;
+    const imageToScreen = image.naturalHeight * 1.9 / image.naturalWidth;
+    const scrollable = imageToScreen > 1.05;
+    screen.classList.toggle('is-scrollable', scrollable);
+    if (scrollable) {
+      screen.style.setProperty('--image-travel', `${(-100 * (1 - 1 / imageToScreen)).toFixed(2)}%`);
+      screen.style.setProperty('--image-duration', `${Math.min(30, Math.max(6, imageToScreen * 3)).toFixed(1)}s`);
+    }
+  }
+  image.addEventListener('load', configureImageScroll);
+
+  function positionPreview() {
+    frame = 0;
+    if (!active) return;
+    const bounds = active.getBoundingClientRect();
+    const height = preview.offsetHeight;
+    previewLeft = active.querySelector('.project-caption').getBoundingClientRect().right + 16;
+    previewCenter = bounds.top + bounds.height / 2;
+    const top = Math.max(12, Math.min(previewCenter - height / 2, window.innerHeight - height - 12));
+    preview.style.setProperty('--preview-x', `${Math.max(12, previewLeft)}px`);
+    preview.style.setProperty('--preview-y', `${top}px`);
+    preview.style.setProperty('--preview-tilt', `${tilt}deg`);
+  }
+
+  function move(event) {
+    if (!active) return;
+    tilt = Math.max(-7, Math.min(4, -4 + (event.clientX - lastX) * .22));
+    x = lastX = event.clientX;
+    y = event.clientY;
+    if (!frame) frame = requestAnimationFrame(positionPreview);
+  }
+
+  function hide() {
+    if (active) active.classList.remove('is-previewing');
+    active = null;
+    preview.classList.remove('is-visible');
+    screen.classList.remove('is-scrollable');
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function show(item, clientX, clientY) {
+    if (!canHover.matches) return;
+    if (active !== item) {
+      hide();
+      active = item;
+      const source = item.querySelector('.featured-art img');
+      image.src = source.currentSrc || source.src;
+      if (image.complete) configureImageScroll();
+      item.classList.add('is-previewing');
+    }
+    x = lastX = clientX;
+    y = clientY;
+    tilt = -4;
+    positionPreview();
+    preview.classList.add('is-visible');
+  }
+
+  items.forEach(item => {
     const caption = item.querySelector('.project-caption');
-    const link = item.querySelector('.featured-art');
-    const key = new URL(link.href).searchParams.get('project');
-    const study = window.caseStudies?.[key];
-    if (!study) return;
-
-    caption.querySelector('.featured-copy').textContent = study.overview;
-    const solution = document.createElement('p');
-    solution.className = 'featured-solution';
-    solution.textContent = study.solution;
-    const stack = document.createElement('span');
-    stack.className = 'featured-art-tags';
-    stack.setAttribute('aria-hidden', 'true');
-    study.technologies.forEach(technology => {
-      const tag = document.createElement('span');
-      tag.textContent = technology;
-      stack.append(tag);
-    });
-    caption.querySelector('.featured-actions').before(solution);
-    link.append(stack);
-  }
-
-  // Sample the top of each local screenshot, where its brand colors usually appear.
-  function applyImageColors(art) {
-    const image = art.querySelector('.project-device-desktop img');
-    if (!image) return;
-
-    function sample() {
-      if (!image.naturalWidth || !image.naturalHeight) return;
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 96;
-        canvas.height = 60;
-        const context = canvas.getContext('2d', { willReadFrequently: true });
-        if (!context) return;
-        const sourceHeight = Math.min(image.naturalHeight, image.naturalWidth * .625);
-        context.drawImage(image, 0, 0, image.naturalWidth, sourceHeight, 0, 0, 96, 60);
-        const pixels = context.getImageData(0, 0, 96, 60).data;
-        const bins = Array.from({ length: 24 }, () => ({ weight: 0, x: 0, y: 0 }));
-        for (let i = 0; i < pixels.length; i += 4) {
-          const r = pixels[i] / 255, g = pixels[i + 1] / 255, b = pixels[i + 2] / 255;
-          const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
-          if (delta < .12 || max < .16 || min > .9) continue;
-          const hue = ((max === r ? (g - b) / delta : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4) * 60 + 360) % 360;
-          const weight = delta * delta * Math.sqrt(max);
-          const bin = bins[Math.floor(hue / 15) % bins.length];
-          const angle = hue * Math.PI / 180;
-          bin.weight += weight;
-          bin.x += Math.cos(angle) * weight;
-          bin.y += Math.sin(angle) * weight;
-        }
-        const winner = bins.reduce((best, bin, i) => bin.weight > bins[best].weight ? i : best, 0);
-        if (!bins[winner].weight) return;
-        const neighbors = [bins[(winner + 23) % 24], bins[winner], bins[(winner + 1) % 24]];
-        const x = neighbors.reduce((sum, bin) => sum + bin.x, 0);
-        const y = neighbors.reduce((sum, bin) => sum + bin.y, 0);
-        const hue = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-        art.style.setProperty('--image-tone-dark', `hsl(${hue.toFixed(1)} 34% 32%)`);
-        art.style.setProperty('--image-tone-light', `hsl(${hue.toFixed(1)} 42% 73%)`);
-        art.style.setProperty('--image-hover', `hsl(${hue.toFixed(1)} 65% 42%)`);
-        // Choose the more readable label color for the hover circle.
-        const chroma = (1 - Math.abs(2 * .42 - 1)) * .65;
-        const secondary = chroma * (1 - Math.abs((hue / 60) % 2 - 1));
-        const offset = .42 - chroma / 2;
-        const rgb = [[chroma, secondary, 0], [secondary, chroma, 0], [0, chroma, secondary],
-          [0, secondary, chroma], [secondary, 0, chroma], [chroma, 0, secondary]][Math.floor(hue / 60) % 6];
-        const linear = rgb.map(channel => {
-          const value = channel + offset;
-          return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
-        });
-        const luminance = .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
-        art.style.setProperty('--image-hover-ink', luminance > .179 ? '#000' : '#fff');
-      } catch {
-        // Keep the configured project color when the image cannot be sampled.
-      }
-    }
-
-    if (image.complete && image.naturalWidth) sample();
-    else image.addEventListener('load', sample, { once: true });
-  }
-
-  function updateFeatured() {
-    pending = false;
-    if (sticky.contains(document.activeElement)) return;
-    const shown = items.filter(item => !item.classList.contains('hide'));
-    if (!shown.length) return;
-    const marker = window.innerHeight * .52;
-    const nearest = shown.reduce((best, item) => {
-      const distance = el => {
-        const rect = el.getBoundingClientRect();
-        return Math.abs(rect.top + rect.height / 2 - marker);
-      };
-      return distance(item) < distance(best) ? item : best;
-    });
-    if (nearest === active) return;
-    active = nearest;
-    const caption = nearest.querySelector('.project-caption').cloneNode(true);
-    sticky.replaceChildren(caption);
-  }
-
-  function schedule() {
-    if (!pending) {
-      pending = true;
-      window.requestAnimationFrame(updateFeatured);
-    }
-  }
-
-  items.forEach((item, index) => {
+    const title = caption.querySelector('.featured-title');
+    const actions = caption.querySelector('.featured-actions');
+    const caseLink = actions.querySelector('.featured-case');
+    const live = actions.querySelector('.featured-live');
     const art = item.querySelector('.featured-art');
-    const label = document.createElement('span');
-    label.className = 'featured-art-label';
-    label.setAttribute('aria-hidden', 'true');
-    const category = item.querySelector('.featured-category').textContent;
-    label.textContent = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')} · ${category}`;
-    const open = document.createElement('span');
-    open.className = 'featured-art-open';
-    open.setAttribute('aria-hidden', 'true');
-    open.textContent = 'Case study ↗';
-    art.append(label, open);
-    addProjectDetails(item);
-    applyImageColors(art);
-  });
+    const key = new URL(caseLink.href).searchParams.get('project');
+    const study = window.caseStudies?.[key];
+    const arrow = document.createElement('span');
+    arrow.className = 'project-row-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.innerHTML = '<i class="bi bi-arrow-up-right"></i>';
+    caseLink.className = 'featured-title-link';
+    caseLink.replaceChildren(document.createTextNode(title.textContent.trim()), arrow);
+    title.replaceChildren(caseLink);
+    if (study) caption.querySelector('.featured-copy').textContent = study.summary || study.overview;
 
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.remove('reveal-pending');
-        revealObserver.unobserve(entry.target);
+    const tools = document.createElement('div');
+    tools.className = 'project-row-tools';
+    if (study) {
+      study.technologies.slice(0, 2).forEach(technology => {
+        const tag = document.createElement('span');
+        tag.className = 'project-row-tag';
+        tag.textContent = technology;
+        tools.append(tag);
       });
-    }, { rootMargin: '0px 0px -5% 0px', threshold: .08 });
+    }
+    if (live) tools.append(live);
+    actions.remove();
+    item.append(tools);
+    art.tabIndex = -1;
+    art.setAttribute('aria-hidden', 'true');
 
-    items.forEach(item => {
-      if (item.getBoundingClientRect().top < window.innerHeight * .95) return;
-      item.classList.add('reveal-pending');
-      revealObserver.observe(item);
+    item.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show(item, event.clientX, event.clientY);
     });
-  }
+    item.addEventListener('pointermove', move);
+    item.addEventListener('pointerleave', hide);
+    item.addEventListener('focusin', () => {
+      const rect = item.getBoundingClientRect();
+      show(item, rect.right - Math.min(260, rect.width / 3), rect.top + rect.height / 2);
+    });
+    item.addEventListener('focusout', event => {
+      if (!item.contains(event.relatedTarget)) hide();
+    });
+  });
 
   filters.addEventListener('click', event => {
     if (!event.target.closest('[data-filter]')) return;
-    active = null;
     filters.open = false;
-    schedule();
+    hide();
   });
-  sticky.addEventListener('focusout', schedule);
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  sticky.removeAttribute('aria-hidden');
-  layout.classList.add('is-enhanced');
-  updateFeatured();
+  window.addEventListener('scroll', () => {
+    if (!active) return;
+    const bounds = active.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > window.innerHeight) hide();
+    else if (!frame) frame = requestAnimationFrame(positionPreview);
+  }, { passive: true });
+  window.addEventListener('resize', hide);
+  canHover.addEventListener('change', hide);
+  reducedMotion.addEventListener('change', hide);
+  layout.classList.add('is-list');
 })();

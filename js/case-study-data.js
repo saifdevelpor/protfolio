@@ -2,6 +2,7 @@
 window.caseStudies = {
   attendance: {
     title: "Attendance Management System",
+    summary: "A Laravel dashboard for attendance records and reporting.",
     client: "WebCrazier",
     category: "Business application",
     image: "attendance.png",
@@ -16,6 +17,7 @@ window.caseStudies = {
   },
   mergersales: {
     title: "MergerSales Business Listing",
+    summary: "A platform for managing business sale and partnership listings.",
     client: "MergerSales",
     category: "Business platform",
     image: "mergersale.png",
@@ -30,6 +32,7 @@ window.caseStudies = {
   },
   safigraphics: {
     title: "Safi Graphics",
+    summary: "An Urdu graphic design portfolio for event and social media work.",
     client: "Safi Graphics",
     category: "Creative portfolio",
     image: "graphics_desinging.png",
@@ -44,6 +47,7 @@ window.caseStudies = {
   },
   AlSuffha: {
     title: "Al Suffha Online Quran Academy",
+    summary: "A responsive online Quran learning platform for all ages.",
     client: "Al Suffha",
     category: "Online learning",
     image: "Al-Suffha.png",
@@ -58,6 +62,7 @@ window.caseStudies = {
   },
   sajjadstore: {
     title: "Sajjad Discount Mart",
+    summary: "A Shopify storefront for browsing products and placing orders.",
     client: "Sajjad Discount Mart",
     category: "E-commerce",
     image: "sajjadstore.png",
@@ -72,6 +77,7 @@ window.caseStudies = {
   },
   pos: {
     title: "Point of Sale (POS)",
+    summary: "A Laravel dashboard for sales, products and user management.",
     client: "Point of Sale",
     category: "Business application",
     image: "POS.png",

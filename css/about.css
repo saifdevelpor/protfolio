@@ -1,0 +1,78 @@
+/* About statement and portfolio figures */
+#about {
+  --about-accent: var(--green);
+  --about-muted: var(--muted);
+}
+#about .about-statement { max-width: 1050px; }
+#about .about-statement .kicker {
+  margin: 0 0 22px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .78rem;
+  letter-spacing: .1em;
+}
+#about .about-statement h2 {
+  margin: 0;
+  color: var(--ink, var(--brand-dark));
+  font-size: clamp(2rem, 3.8vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.055em;
+}
+#about .about-statement h2 span { color: var(--about-accent); }
+#about .about-statement h2 .about-muted { color: var(--about-muted); }
+#about .about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(32px, 5vw, 72px) 0 0;
+  border: 1px solid var(--line);
+}
+#about .about-stats > div { padding: clamp(18px, 2.5vw, 36px); }
+#about .about-stats > div + div { border-left: 1px solid var(--line); }
+#about .about-stats dt {
+  color: var(--ink, var(--brand-dark));
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+#about .about-stats > div:last-child dt { color: var(--about-accent); }
+#about .about-stats dd {
+  margin: 12px 0 0;
+  color: var(--about-muted);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+#about .about-priorities {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-top: 30px;
+}
+#about .about-priorities h3 {
+  margin: 0 0 10px;
+  color: var(--ink, var(--brand-dark));
+  font-size: 1rem;
+  font-weight: 800;
+}
+#about .focus-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#about .focus-list li {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--about-muted);
+  font-size: .75rem;
+}
+#about .text-link { flex-shrink: 0; }
+#about .text-link:hover { text-decoration: underline; }
+#about .text-link:focus-visible { outline: 2px solid var(--about-accent); outline-offset: 4px; }
+@media (max-width: 767.98px) {
+  #about .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #about .about-stats > div:nth-child(3) { border-left: 0; }
+  #about .about-stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  #about .about-priorities { align-items: flex-start; flex-direction: column; }
+}
