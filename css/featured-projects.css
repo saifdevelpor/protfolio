@@ -256,6 +256,10 @@
   .featured-title { font-size: clamp(1.35rem, 5vw, 2rem); }
   .featured-copy { font-size: .95rem; }
 }
+@media (max-width: 767.98px) {
+  .featured-heading { padding-right: 0; padding-top: 2.25rem; }
+  .featured-copy { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.5; }
+}
 @media (prefers-reduced-motion: reduce) {
   .project-hover-preview, .featured-title-link, .project-row-arrow { transition: none; }
 }

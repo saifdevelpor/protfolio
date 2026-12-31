@@ -120,6 +120,10 @@
 }
 
 @media (max-width: 680px) {
+  .reviews-section .section-heading h2 {
+    font-size: clamp(1.65rem, 8vw, 2.45rem);
+    overflow-wrap: anywhere;
+  }
   .review-hint-desktop { display: none; }
   .review-hint-mobile { display: inline; }
   .reviews-section .reviews-grid { grid-template-columns: 1fr; gap: 1rem; padding: .5rem 0 0; }

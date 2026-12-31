@@ -30,7 +30,7 @@
 }
 .portfolio-monogram.is-armed .monogram-lettering { clip-path: inset(0 100% 0 0); }
 .portfolio-monogram.is-armed.is-drawn .monogram-lettering {
-  animation: reveal-footer-mark 1.5s cubic-bezier(.22, .65, .3, 1) forwards;
+  animation: reveal-footer-mark 3.5s ease-in-out forwards;
 }
 @keyframes reveal-footer-mark { to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) {
@@ -50,11 +50,12 @@
 .portfolio-footer-brand { border-left: 1px solid var(--footer-line); padding-left: clamp(1.5rem, 4vw, 4rem); }
 .portfolio-footer-identity { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.3rem; font-weight: 800; }
 .portfolio-footer-mark { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--brand-color); color: white; font-size: 1rem; font-weight: 800; }
-.portfolio-footer-description { margin: 1rem 0 1.8rem; color: var(--footer-muted); line-height: 1.65; max-width: 34rem; }
+.portfolio-footer-description { margin: 1rem 0 1.8rem; color: #fff; line-height: 1.65; max-width: 34rem; }
 .portfolio-footer-direct { display: grid; gap: .25rem; padding-top: 1.2rem; border-top: 1px solid var(--footer-line); }
 .portfolio-footer-direct span { color: var(--brand-accent); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
 .portfolio-footer-direct a:first-of-type { font-size: 1.1rem; font-weight: 800; overflow-wrap: anywhere; }
 .portfolio-footer-direct a:last-child, .portfolio-footer-bottom { color: var(--footer-muted); font-size: .85rem; }
+.portfolio-footer .portfolio-footer-direct a[href^="tel:"] { color: #fff; }
 .portfolio-footer-bottom { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--footer-line); }
 .portfolio-contact a:focus-visible, .portfolio-footer a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 4px; }
 @media (max-width: 767.98px) {

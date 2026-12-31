@@ -1,41 +1,74 @@
+#certificates { padding-block: clamp(48px, 6vw, 80px); }
+#certificates .section-heading { margin-bottom: clamp(20px, 3vw, 32px); }
+#certificates .certificate-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+#certificates .certificate-heading .body-copy { max-width: 320px; }
+#certificates .section-heading h2 {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.1;
+}
 #certificates .certificate-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 640px), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 620px), 1fr));
+  max-width: none;
+  gap: 1rem;
 }
 
 #certificates .certificate-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr);
-  align-items: stretch;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.5fr);
+  align-items: center;
+  overflow: hidden;
   border: 1px solid var(--brand-border);
-  border-radius: 24px;
+  border-radius: 22px;
   background: var(--brand-surface);
-  box-shadow: 0 16px 36px rgb(0 0 0 / 9%);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 10%);
 }
 
 #certificates .certificate-preview {
   display: grid;
   place-items: center;
-  min-height: 280px;
-  padding: clamp(1.2rem, 3vw, 2.5rem);
+  position: relative;
+  min-height: 210px;
+  align-self: stretch;
+  padding: 22px;
+  border: 0;
+  cursor: zoom-in;
   background-color: var(--brand-deep);
-  background-image: radial-gradient(#ffffff30 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-image: radial-gradient(ellipse at 50% 45%, #ffffff18, transparent 70%),
+    linear-gradient(135deg, transparent, #0003);
 }
 
+#certificates .certificate-frame {
+  position: relative;
+  display: block;
+  width: min(100%, 260px);
+  padding: 5px;
+  border: 1px solid #ffffff45;
+  border-radius: 8px;
+  background: #ffffff14;
+  box-shadow: 0 14px 24px #0004;
+}
 #certificates .certificate-preview img {
+  display: block;
   width: 100%;
   height: auto;
+  max-height: 155px;
   aspect-ratio: auto;
-  border: 5px solid #fff;
-  border-radius: 8px;
+  border: 0;
+  border-radius: 3px;
   object-fit: contain;
-  box-shadow: 0 12px 26px rgb(0 0 0 / 25%);
+  box-shadow: none;
 }
 
 #certificates .certificate-zoom {
-  right: 1rem;
-  bottom: 1rem;
+  right: .6rem;
+  bottom: .55rem;
+  padding: .4rem;
+  font-size: .65rem;
   border: 1px solid #ffffff40;
   border-radius: 2rem;
   opacity: 1;
@@ -44,24 +77,30 @@
 
 #certificates .certificate-info {
   align-self: center;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .certificate-emblem {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 1.2rem;
+  width: 36px;
+  height: 36px;
+  margin: 0;
   border: 1px solid var(--brand-border);
-  border-radius: 15px;
+  border-radius: 10px;
   background: var(--brand-tint);
   color: var(--brand-dark);
-  font-size: 1.5rem;
+  font-size: 1.1rem;
 }
 
+#certificates .certificate-provider-row {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: .75rem;
+}
 #certificates .certificate-provider { font-size: .75rem; }
-#certificates .certificate-info h3 { font-size: clamp(1.4rem, 2.3vw, 2.15rem); }
+#certificates .certificate-info h3 { font-size: clamp(1.25rem, 2vw, 1.8rem); line-height: 1.2; }
 #certificates .certificate-info p { font-size: .95rem; }
 #certificates .certificate-date { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
 
@@ -69,8 +108,8 @@
   display: inline-flex;
   align-items: center;
   gap: .55rem;
-  margin-top: 1.5rem;
-  padding: .75rem 1.1rem;
+  margin-top: .9rem;
+  padding: .6rem .95rem;
   border-radius: 2rem;
   background: var(--brand-color);
   color: white;
@@ -89,9 +128,12 @@
 [data-theme="dark"] #certificates .certificate-emblem { color: var(--accent-secondary); background: var(--bg-secondary); border-color: var(--border); }
 
 @media (max-width: 767.98px) {
+  #certificates .certificate-heading { align-items: flex-start; flex-direction: column; gap: .5rem; }
   #certificates .certificate-card { grid-template-columns: 1fr; }
-  #certificates .certificate-preview { min-height: 0; padding: 1.5rem 1.5rem 3rem; }
-  #certificates .certificate-info { padding: 1.5rem; }
+  #certificates .certificate-preview { min-height: 150px; padding: 14px 16px; }
+  #certificates .certificate-frame { width: min(100%, 215px); }
+  #certificates .certificate-preview img { max-height: 120px; }
+  #certificates .certificate-info { padding: 1.1rem 1.25rem 1.3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

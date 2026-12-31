@@ -206,3 +206,222 @@
 @media (prefers-reduced-motion: reduce) {
   #services .service-card, #services .service-contact { transition: none; }
 }
+
+/* The native page scroll drives the showcase. Without enhancement the grid remains visible. */
+#services { --service-top: 90px; }
+html.has-announcement #services { --service-top: 132px; }
+#services:has(.is-showcase) { padding-block: 28px; }
+#services .service-current { display: none; }
+#services .service-showcase-contact { display: none; }
+#services .is-showcase .service-showcase-contact { display: inline-block; }
+#services .service-track.is-showcase {
+  height: calc(100svh - var(--service-top) + var(--scroll-steps) * clamp(90px, 14vh, 150px));
+}
+#services .is-showcase .service-stage {
+  position: sticky;
+  top: var(--service-top);
+  min-height: calc(100svh - var(--service-top));
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+}
+#services .is-showcase .services-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0;
+}
+#services .is-showcase .service-current {
+  display: block;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 420px;
+}
+#services .service-current-number {
+  color: var(--green);
+  font: 700 .78rem/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: .1em;
+}
+#services .service-current h3 {
+  margin: 10px 0;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -.045em;
+}
+#services .service-current p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+#services .service-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+#services .service-controls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card-bg, var(--brand-surface));
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+#services .service-controls button:not(:disabled):hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+#services .service-controls button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+#services .service-controls button:disabled { opacity: .4; }
+#services .service-progress {
+  height: 3px;
+  margin-top: 20px;
+  border-radius: 10px;
+  background: var(--line);
+  overflow: hidden;
+}
+#services .service-progress::after {
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: "";
+  background: var(--green);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+#services .is-showcase .service-grid {
+  position: relative;
+  display: block;
+  height: clamp(320px, 39vw, 470px);
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--green) 22%, transparent) 1px, transparent 1.5px) 0 0 / 19px 19px,
+    radial-gradient(ellipse at 50% 45%, var(--brand-tint), var(--brand-surface) 78%);
+  box-shadow: 0 20px 55px color-mix(in srgb, var(--brand-deep) 9%, transparent);
+}
+[data-theme="dark"] #services .is-showcase .service-grid {
+  background:
+    radial-gradient(circle, rgb(96 165 250 / .25) 1px, transparent 1.5px) 0 0 / 19px 19px,
+    radial-gradient(ellipse at 50% 45%, #203655, #142136 78%);
+  box-shadow: 0 20px 55px rgb(0 0 0 / .18);
+}
+#services .is-showcase .service-grid::before,
+#services .is-showcase .service-grid::after {
+  position: absolute;
+  left: 20px;
+  color: var(--muted);
+  font: 700 .65rem/1.3 ui-monospace, Consolas, monospace;
+  letter-spacing: .12em;
+}
+#services .is-showcase .service-grid::before { top: 18px; content: "SERVICE INDEX"; }
+#services .is-showcase .service-grid::after { bottom: 18px; content: "SCROLL TO EXPLORE"; }
+[data-theme="dark"] #services .is-showcase .service-grid::before,
+[data-theme="dark"] #services .is-showcase .service-grid::after { color: #a8bdd8; }
+#services .is-showcase .service-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(125px, 15vw, 205px);
+  height: clamp(145px, 16vw, 220px);
+  min-height: 0;
+  padding: clamp(12px, 1.5vw, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card-bg, var(--brand-surface));
+  color: var(--ink);
+  box-shadow: 0 12px 28px rgb(0 0 0 / .15);
+  transform: translate(-50%, -50%) translate(calc(var(--offset) * clamp(55px, 7vw, 95px)), calc(var(--offset) * clamp(32px, 4.4vw, 60px))) scale(var(--scale));
+  opacity: var(--opacity);
+  z-index: var(--layer);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease, background-color .3s ease;
+  pointer-events: none;
+}
+#services .is-showcase .service-card.is-active {
+  background: linear-gradient(145deg, #214c88, #142d51);
+  border-color: #6099e2;
+  color: #fff;
+  box-shadow: 0 18px 38px rgb(12 36 72 / .3), inset 0 1px 0 rgb(255 255 255 / .16);
+}
+#services .is-showcase .service-card.is-active > i {
+  background: #e0eeff;
+  color: #174a92;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .12);
+}
+#services .is-showcase .service-card > i {
+  margin: 0 0 12px;
+  flex: 0 0 auto;
+  background: #dceaff;
+  border-color: transparent;
+  color: #174a92;
+}
+#services .is-showcase .service-card h3 {
+  margin: 0;
+  font-size: clamp(.85rem, 1.25vw, 1.15rem);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+#services .is-showcase .service-card::after {
+  top: 14px;
+  right: 14px;
+  color: inherit;
+  opacity: .65;
+}
+#services .is-showcase .service-card p,
+#services .is-showcase .service-tags,
+#services .is-showcase .service-contact { display: none; }
+@media (max-width: 991.98px) {
+  #services .service-track.is-showcase { height: auto; }
+  #services .is-showcase .service-stage { position: static; min-height: 0; }
+  #services .is-showcase .service-grid { touch-action: pan-y; }
+}
+@media (max-width: 767.98px) {
+  #services .service-track.is-showcase { height: auto; }
+  #services .is-showcase .service-stage {
+    position: static;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 12px;
+  }
+  #services .is-showcase .services-heading,
+  #services .is-showcase .service-layout { display: contents; }
+  #services .is-showcase .services-heading > div:first-child { grid-row: 1; }
+  #services .is-showcase .services-heading > .body-copy { grid-row: 2; }
+  #services .is-showcase .service-grid { grid-row: 3; touch-action: pan-y; }
+  #services .is-showcase .service-current { grid-row: 4; }
+  #services .is-showcase .service-showcase-contact { grid-row: 5; }
+  #services .is-showcase .services-heading .kicker { margin-bottom: 5px; }
+  #services .is-showcase .service-current { margin-top: 0; }
+  #services .service-current h3 { margin: 5px 0; font-size: 1.45rem; }
+  #services .service-current p { font-size: .88rem; line-height: 1.45; }
+  #services .service-progress { margin-top: 9px; }
+  #services .is-showcase .service-grid { height: clamp(210px, 60vw, 280px); border-radius: 18px; }
+  #services .is-showcase .service-card {
+    width: 120px;
+    height: 130px;
+    padding: 10px;
+    transform: translate(-50%, -50%) translate(calc(var(--offset) * 44px), calc(var(--offset) * 23px)) scale(var(--scale));
+  }
+  #services .is-showcase .service-card > i { width: 34px; height: 34px; margin-bottom: 7px; }
+  #services .is-showcase .service-grid::before,
+  #services .is-showcase .service-grid::after { left: 12px; font-size: .56rem; }
+  #services .is-showcase .service-grid::before { top: 10px; }
+  #services .is-showcase .service-grid::after { bottom: 10px; }
+  #services .is-showcase .service-grid::after { content: "SWIPE TO EXPLORE"; }
+}
