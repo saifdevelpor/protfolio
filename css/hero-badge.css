@@ -484,4 +484,8 @@
     left: 5px;
     width: 16px;
   }
+  .hero .badge-face { min-height: 350px; }
+  .hero .badge-body { padding-top: 18px; }
+  .hero .portrait-frame { aspect-ratio: 3 / 4; }
+  .hero .badge-identity { padding-top: 15px; }
 }
