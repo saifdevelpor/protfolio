@@ -60,6 +60,7 @@
   <link href="css/header.css" rel="stylesheet">
   <link rel="stylesheet" href="css/announcement.css">
   <link href="css/hero-badge.css" rel="stylesheet">
+  <link href="css/company-badges.css" rel="stylesheet">
   <link href="css/about.css" rel="stylesheet">
   <link href="css/skills.css" rel="stylesheet">
   <meta name="google-site-verification" content="XqD8sAEmWRzPpBpyvgLyiB8pDbKX5elIKvtiN-qdGoI" />
@@ -493,6 +494,61 @@
             <div class="experience-stat"><strong>Frontend</strong><span>Right now</span></div>
           </div>
         </div>
+        <noscript><style>.company-showcase { display: none; }</style></noscript>
+        <section class="company-showcase" id="company-journey" aria-label="Companies in my experience">
+          <div class="company-showcase-inner">
+            <p class="company-showcase-label">MY PROFESSIONAL JOURNEY</p>
+            <div class="company-rail">
+              <button class="company-badge" type="button" data-experience="0" style="--badge-tone:#205cb5;--order:0">
+                <span class="company-strap" aria-hidden="true"></span><span class="company-clip" aria-hidden="true"></span>
+                <span class="company-card-top">CURRENT ROLE</span>
+                <span class="company-logo"><img src="assets/company-logos/weboptics.webp" alt="" width="140" height="64"></span>
+                <strong>WebOptics</strong><small>Frontend Engineer</small>
+              </button>
+              <button class="company-badge" type="button" data-experience="1" style="--badge-tone:#6745a8;--order:1">
+                <span class="company-strap" aria-hidden="true"></span><span class="company-clip" aria-hidden="true"></span>
+                <span class="company-card-top">TRAINING</span>
+                <span class="company-logo"><img src="assets/company-logos/exlontech.webp" alt="" width="140" height="64"></span>
+                <strong>ExlonTech</strong><small>App Development</small>
+              </button>
+              <button class="company-badge" type="button" data-experience="2" style="--badge-tone:#176b65;--order:2">
+                <span class="company-strap" aria-hidden="true"></span><span class="company-clip" aria-hidden="true"></span>
+                <span class="company-card-top">DEVELOPMENT</span>
+                <span class="company-logo company-logo-dark"><img src="assets/company-logos/webcrazier.png" alt="" width="140" height="64"></span>
+                <strong>WebCrazier</strong><small>PHP Laravel Developer</small>
+              </button>
+              <button class="company-badge" type="button" data-experience="4" style="--badge-tone:#a34c28;--order:3">
+                <span class="company-strap" aria-hidden="true"></span><span class="company-clip" aria-hidden="true"></span>
+                <span class="company-card-top">TRAINING</span>
+                <span class="company-logo company-monogram" aria-hidden="true">P<span>F</span></span>
+                <strong>Pak Freelance</strong><small>Laravel Training</small>
+              </button>
+              <button class="company-badge" type="button" data-experience="5" style="--badge-tone:#316a88;--order:4">
+                <span class="company-strap" aria-hidden="true"></span><span class="company-clip" aria-hidden="true"></span>
+                <span class="company-card-top">TRAINING</span>
+                <span class="company-logo company-monogram" aria-hidden="true">B<span>IT</span></span>
+                <strong>Bytes IT Center</strong><small>Web Development</small>
+              </button>
+            </div>
+          <p class="company-showcase-hint">
+            <span class="company-hint-pointer">Hover to preview · Select a badge for details</span>
+            <span class="company-hint-touch">Swipe to explore · Tap a badge for details</span>
+          </p>
+            <div class="company-preview" aria-live="polite">
+            <div class="company-preview-heading">
+              <p class="company-preview-label">SELECTED EXPERIENCE</p>
+              <h3 class="company-preview-name">WebOptics</h3>
+              <p class="company-preview-role">Frontend Engineer</p>
+            </div>
+            <div class="company-preview-body">
+              <p class="company-preview-date">NOV 2026 — PRESENT</p>
+              <ul class="company-preview-points"></ul>
+              <div class="company-preview-chips"></div>
+              <button class="company-preview-open" type="button">View role details <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          </div>
+        </section>
         <div class="experience-interactive">
           <div>
             <div class="experience-tabs" role="tablist" aria-label="Professional experience" aria-orientation="vertical">
@@ -890,6 +946,24 @@
       </div>
     </div>
   </div>
+  <dialog class="company-dialog" id="companyDialog" aria-labelledby="companyDialogTitle">
+    <div class="company-dialog-inner">
+      <button class="company-dialog-close" type="button" aria-label="Close company details">×</button>
+      <div class="company-dialog-banner">
+        <div class="company-dialog-logo" aria-hidden="true"></div>
+        <p class="company-dialog-label">PROFESSIONAL EXPERIENCE</p>
+        <h2 id="companyDialogTitle"></h2>
+        <p class="company-dialog-role"></p>
+      </div>
+      <div class="company-dialog-content">
+        <p class="company-dialog-date"></p>
+        <p class="company-dialog-subtitle">Role highlights</p>
+        <ul class="company-dialog-points"></ul>
+        <div class="company-dialog-chips"></div>
+        <button class="company-dialog-link" type="button">Back to cards</button>
+      </div>
+    </div>
+  </dialog>
   <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
     <div class="dialog-inner"><button class="dialog-close" type="button" aria-label="Close details"><i
           class="bi bi-x-lg"></i></button>
@@ -903,6 +977,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/script.js" defer></script>
   <script src="js/hero-badge.js" defer></script>
+  <script src="js/company-badges.js" defer></script>
   <script src="js/hero-drag.js" defer></script>
   <script src="js/hero-name.js" defer></script>
   <script src="js/hero-skills.js" defer></script>
