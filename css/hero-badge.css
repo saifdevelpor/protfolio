@@ -420,3 +420,68 @@
 @media (prefers-reduced-motion: reduce) {
   .hero .hero-visual { animation: none; }
 }
+
+/* Keep the mobile badge self-contained so the strap never crosses the copy. */
+@media (max-width: 767.98px) {
+  .hero .hero-visual {
+    width: min(100%, 310px);
+    max-width: 310px;
+    padding: 0 8px 8px;
+    animation: none;
+  }
+  .hero .badge-lanyard { width: 26px; height: 36px; }
+  .hero .badge-lanyard::before { left: 5px; width: 16px; }
+  .hero .badge-lanyard::after { display: none; }
+  .hero .badge-clip { top: -11px; width: 20px; height: 23px; }
+  .hero .badge-clip::before { width: 15px; height: 11px; top: -8px; }
+  .hero .badge-face {
+    aspect-ratio: auto;
+    min-height: 318px;
+    border-radius: 15px;
+    box-shadow: 0 12px 26px #0004, 0 3px 8px #0002;
+  }
+  .hero .badge-header { padding: 10px 14px; }
+  .hero .badge-body {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 14px 0;
+  }
+  .hero .portrait-frame { border-radius: 8px; }
+  .hero .badge-role span { font-size: .58rem; }
+  .hero .badge-role strong {
+    font-size: .8rem;
+    line-height: 1.3;
+    overflow-wrap: normal;
+  }
+  .hero .badge-role + .badge-role { margin-top: 7px; }
+  .hero .badge-identity { padding: 12px 14px 0; }
+  .hero .badge-identity strong { font-size: 1.55rem; }
+  .hero .badge-identity span { margin-top: 7px; }
+  .hero .badge-footer { margin: auto 14px 10px; padding-top: 10px; }
+  .hero .badge-barcode { height: 18px; }
+  .hero .badge-back { padding: 18px 14px 14px; }
+  .hero .badge-qr img { width: 72px; height: 72px; }
+  .hero .badge-toggle { touch-action: pan-y; }
+  .hero .badge-hint { margin-top: 6px; font-size: .72rem; }
+}
+@media (max-width: 340px) {
+  .hero .badge-body { gap: 9px; padding-inline: 10px; }
+  .hero .badge-role strong { font-size: .74rem; }
+}
+
+/* On phones the badge hangs directly below the fixed navigation. */
+@media (max-width: 767.98px) {
+  .hero { padding-top: 70px; }
+  html.has-announcement .hero {
+    padding-top: calc(70px + var(--announcement-height));
+  }
+  .hero .hero-grid { gap: 32px; }
+  .hero .hero-visual { order: -1; }
+  .hero .hero-copy { order: 0; }
+  .hero .badge-lanyard { height: 48px; }
+  .hero .badge-lanyard::after {
+    display: block;
+    left: 5px;
+    width: 16px;
+  }
+}
