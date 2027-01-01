@@ -489,3 +489,44 @@
   .hero .portrait-frame { aspect-ratio: 3 / 4; }
   .hero .badge-identity { padding-top: 15px; }
 }
+
+/* A detached badge stays above the footer until the page is refreshed. */
+.hero-visual.is-detached .profile-badge { visibility: hidden; }
+.hero-visual.is-detached .badge-lanyard::before {
+  height: 42%;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 78% 100%, 60% 83%, 40% 98%, 20% 86%, 0 100%);
+}
+.hero-visual.is-detached .badge-lanyard::after { display: none; }
+.falling-profile-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1030;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform;
+}
+.falling-profile-badge .profile-badge { transform: none; }
+.falling-profile-badge .badge-face { aspect-ratio: 4 / 5; }
+.falling-profile-badge .portrait-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.falling-profile-badge .portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.falling-profile-badge .badge-body {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  gap: 15px;
+  padding: 18px 18px 0;
+}
+.falling-profile-badge .badge-identity { padding: 14px 18px 0; }
+.falling-profile-badge .badge-footer { margin: auto 18px 14px; padding-top: 12px; }
